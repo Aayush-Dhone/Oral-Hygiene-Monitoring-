@@ -528,6 +528,10 @@ function setupTimer() {
 }
 
 function setupForms() {
+  document.getElementById("btn-go-enroll")?.addEventListener("click", () => {
+    document.querySelector('.tab-btn[data-tab="registry"]')?.click();
+    document.querySelector('#form-participant input[name="patient_name"]')?.focus();
+  });
   document.getElementById("p-group").addEventListener("change", toggleSectionB);
   document.getElementById("global-participant").addEventListener("change", (e) => selectParticipant(e.target.value));
   document.getElementById("kap-time-point").addEventListener("change", syncKapForm);
