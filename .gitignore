@@ -1,0 +1,4 @@
+study_data.db
+uploads/
+__pycache__/
+*.pyc

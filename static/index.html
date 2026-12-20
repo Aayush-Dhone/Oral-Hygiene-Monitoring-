@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oral Hygiene App — Parent &amp; Child Portal</title>
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark">OH</div>
+      <div>
+        <h1>Oral Hygiene App</h1>
+        <p class="subtitle">Parent &amp; Child Portal &middot; 8-Week Daily Brushing &amp; Care Companion</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span class="badge">Parent View</span>
+      <a href="/admin" class="btn btn-outline btn-sm">Doctor / Admin Portal &rarr;</a>
+    </div>
+  </header>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <div class="notice-banner">
+      <strong>Privacy &amp; Safety:</strong> Enter your child's <strong>Patient Name</strong> and <strong>Age (4–8 years)</strong> to open their profile (avoid uploading full-face photos). This app provides oral health education only and does not diagnose disease or replace your dentist/doctor.
+    </div>
+
+    <div class="card">
+      <form id="parent-signin-form" class="row-between" style="margin-bottom:0; align-items:flex-end;">
+        <label style="flex:1.5; min-width:200px;">
+          <span>Patient Name *</span>
+          <input id="parent-name-input" required placeholder="e.g., Aarav Sharma" />
+        </label>
+        <label style="width:130px;">
+          <span>Age (4–8 yrs) *</span>
+          <input type="number" id="parent-age-input" min="4" max="8" required placeholder="6" />
+        </label>
+        <button type="submit" class="btn btn-primary">Open Child Profile</button>
+        <span id="parent-profile-badge" class="meta-chip">Not signed in</span>
+      </form>
+    </div>
+
+    <nav class="tab-bar" style="border-radius:10px 10px 0 0; margin-bottom:1rem;" aria-label="Parent navigation">
+      <button class="tab-btn active" data-tab="p-daily">1. Brushing &amp; Daily Log</button>
+      <button class="tab-btn" data-tab="p-upload">2. Upload Photo / File</button>
+      <button class="tab-btn" data-tab="p-kap">3. Practices &amp; KAP (Sec A/C)</button>
+      <button class="tab-btn" data-tab="p-feedback">4. 8-Week Feedback (Sec E)</button>
+    </nav>
+
+    <!-- TAB 1: BRUSHING & DAILY LOG -->
+    <section id="tab-p-daily" class="tab-panel active">
+      <div class="two-col">
+        <div class="card">
+          <h2>2-Minute Guided Brushing Timer</h2>
+          <div class="timer-box">
+            <div id="p-timer-display" class="timer-display">02:00</div>
+            <div id="p-timer-step" class="timer-step">Ready? Put a small amount of fluoride toothpaste on the brush!</div>
+            <div class="progress"><div id="p-timer-progress" class="progress-fill g1"></div></div>
+            <div class="btn-row center">
+              <button type="button" id="p-timer-start" class="btn btn-primary">Start</button>
+              <button type="button" id="p-timer-pause" class="btn btn-outline">Pause</button>
+              <button type="button" id="p-timer-reset" class="btn btn-outline">Reset</button>
+            </div>
+          </div>
+
+          <div class="tips-box">
+            <div class="row-between" style="margin-bottom:0.35rem;">
+              <h3 style="margin:0;">Gamified Oral Care Quest</h3>
+              <span id="p-gamify-stars" class="badge">0 Stars &middot; 0d Streak</span>
+            </div>
+            <div class="quest-grid">
+              <button type="button" class="quest-card" data-quest="twice">1. Brush 2&times;/day (Morning &amp; Bedtime)</button>
+              <button type="button" class="quest-card" data-quest="fluoride">2. Use Fluoride Toothpaste</button>
+              <button type="button" class="quest-card" data-quest="sugar">3. Limit Sugary Snacks</button>
+              <button type="button" class="quest-card" data-quest="checkup">4. Regular Dental Check-Ups</button>
+            </div>
+            <div id="p-quest-detail" class="tip-pill" style="margin-top:0.55rem;">Tap each card above to complete today's tutorial!</div>
+
+            <div class="reminder-box">
+              <strong>Brushing Reminders (This Device)</strong>
+              <div class="reminder-controls">
+                <label><span>Morning</span><input type="time" id="p-rem-morning" value="07:30" /></label>
+                <label><span>Bedtime</span><input type="time" id="p-rem-night" value="21:00" /></label>
+                <button type="button" id="p-rem-save" class="btn btn-outline btn-sm">Enable Reminders</button>
+              </div>
+              <span id="p-rem-status" class="kpi-note">Reminders off</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="p-form-daily" class="card">
+          <h2>Daily Brushing Check-In (Section D)</h2>
+          <p class="card-desc">Record today's brushing honestly; missed brushing should not be marked completed.</p>
+          <div class="form-grid">
+            <label><span>Date *</span><input type="date" name="log_date" required /></label>
+            <label><span>Morning brushed? *</span>
+              <select name="morning_brushed"><option value="Yes">Yes</option><option value="No">No</option></select>
+            </label>
+            <label><span>Night brushed? *</span>
+              <select name="night_brushed"><option value="Yes">Yes</option><option value="No">No</option></select>
+            </label>
+            <label><span>Duration *</span>
+              <select name="duration">
+                <option value="Less than 1 min">Less than 1 min</option>
+                <option value="1–2 min">1–2 min</option>
+                <option value="More than 2 min">More than 2 min</option>
+                <option value="Not recorded">Not recorded</option>
+              </select>
+            </label>
+            <label><span>Adult supervised? *</span>
+              <select name="adult_supervised"><option value="Yes">Yes</option><option value="No">No</option></select>
+            </label>
+            <label><span>App tutorial completed? *</span>
+              <select name="activity_completed"><option value="Yes">Yes</option><option value="No">No</option><option value="Not assigned">Not assigned</option></select>
+            </label>
+            <label><span>Any difficulty today? *</span>
+              <select name="difficulty_today">
+                <option value="No">No</option>
+                <option value="Child refused">Child refused</option>
+                <option value="Forgot">Forgot</option>
+                <option value="Unwell / routine disrupted">Unwell / routine disrupted</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label><span>Specify (if Other)</span><input name="difficulty_other" placeholder="Optional" /></label>
+            <label class="span-2"><span>Optional note</span><textarea name="caregiver_note" rows="2" placeholder="Optional note for your dentist"></textarea></label>
+          </div>
+          <div class="btn-row"><button type="submit" class="btn btn-primary">Save Today's Log</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 2: PARENT UPLOADS -->
+    <section id="tab-p-upload" class="tab-panel">
+      <div class="two-col">
+        <form id="p-form-upload" class="card">
+          <h2>Upload Brushing / Oral Care File</h2>
+          <p class="card-desc">Share a brushing photo, routine chart, or relevant note (max 5 MB) for your doctor to review.</p>
+          <div class="form-grid">
+            <label><span>Date *</span><input type="date" name="upload_date" required /></label>
+            <label><span>Category *</span>
+              <select name="category">
+                <option value="Brushing / Oral Care">Brushing / Oral Care</option>
+                <option value="Toothbrush / Paste Check">Toothbrush / Paste Check</option>
+                <option value="Hospital / Routine Note">Hospital / Routine Note</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label class="span-2"><span>Select Image or PDF *</span>
+              <input type="file" id="p-upload-file" accept="image/*,.pdf" required />
+            </label>
+            <label class="span-2"><span>Short Caption / Note</span>
+              <input name="caption" placeholder="Optional description (do not include child's name)" />
+            </label>
+          </div>
+          <div class="btn-row"><button type="submit" class="btn btn-primary">Upload File</button></div>
+        </form>
+
+        <div class="card">
+          <h2>Your Uploaded Files</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Category</th><th>Caption</th><th>File</th></tr></thead>
+              <tbody id="p-uploads-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PRACTICES & KAP -->
+    <section id="tab-p-kap" class="tab-panel">
+      <form id="p-form-kap" class="card">
+        <div class="row-between">
+          <div>
+            <h2>Oral Hygiene Practices &amp; Knowledge (Sections A &amp; C)</h2>
+            <p class="card-desc">Complete at Baseline and after 8 weeks as instructed by your doctor.</p>
+          </div>
+          <div class="inline-controls">
+            <label><span>Time Point</span>
+              <select name="time_point"><option value="Baseline">Baseline</option><option value="8-week follow-up">8-week follow-up</option></select>
+            </label>
+            <label><span>Date</span><input type="date" name="assessed_date" required /></label>
+          </div>
+        </div>
+        <h3>Section A: Oral Hygiene Practices</h3>
+        <div class="form-grid">
+          <label><span>1. How many times does your child brush each day?</span>
+            <select name="a1_brush_freq"><option value="Once">Once</option><option value="Twice">Twice</option><option value="More than twice">More than twice</option><option value="Not every day">Not every day</option></select>
+          </label>
+          <label><span>2. How long does your child brush each time?</span>
+            <select name="a2_brush_duration"><option value="Less than 1 minute">Less than 1 minute</option><option value="1–2 minutes">1–2 minutes</option><option value="More than 2 minutes">More than 2 minutes</option><option value="Not sure">Not sure</option></select>
+          </label>
+          <label><span>3. Who usually brushes the child's teeth?</span>
+            <select name="a3_who_brushes"><option value="Child independently">Child independently</option><option value="Parent/caregiver">Parent/caregiver</option><option value="Child with parent/caregiver assistance">Child with parent/caregiver assistance</option></select>
+          </label>
+          <label><span>4. Adult supervision frequency?</span>
+            <select name="a4_adult_supervision"><option value="Every time">Every time</option><option value="Sometimes">Sometimes</option><option value="Never">Never</option></select>
+          </label>
+          <label><span>5. Uses fluoride toothpaste?</span>
+            <select name="a5_fluoride_toothpaste"><option value="Yes">Yes</option><option value="No">No</option><option value="Don't know">Don't know</option></select>
+          </label>
+          <label><span>6. Sugary snacks/drinks between meals?</span>
+            <select name="a6_sugary_snacks"><option value="Rarely/never">Rarely/never</option><option value="Once daily">Once daily</option><option value="2 or more times daily">2 or more times daily</option><option value="Don't know">Don't know</option></select>
+          </label>
+          <label><span>7. Brushes before going to bed?</span>
+            <select name="a7_brush_before_bed"><option value="Always">Always</option><option value="Sometimes">Sometimes</option><option value="Never">Never</option></select>
+          </label>
+          <label><span>8. Child resists brushing?</span>
+            <select name="a8_resist_brushing"><option value="Never">Never</option><option value="Sometimes">Sometimes</option><option value="Often">Often</option></select>
+          </label>
+          <label><span>9. Last dental visit?</span>
+            <select name="a9_last_dental_visit"><option value="Within 6 months">Within 6 months</option><option value="6–12 months ago">6–12 months ago</option><option value="More than 1 year ago">More than 1 year ago</option><option value="Never">Never</option></select>
+          </label>
+          <label><span>10. Main difficulty?</span>
+            <select name="a10_main_difficulty"><option value="No difficulty">No difficulty</option><option value="Child refuses">Child refuses</option><option value="Child forgets">Child forgets</option><option value="Lack of time">Lack of time</option><option value="Caregiver unavailable">Caregiver unavailable</option><option value="Other">Other</option></select>
+          </label>
+        </div>
+        <h3>Section C: Knowledge &amp; Awareness</h3>
+        <div class="form-grid">
+          <label><span>C1. Brushing twice daily is recommended for children.</span><select name="c1_twice_daily"><option value="True">True</option><option value="False">False</option><option value="Don't know">Don't know</option></select></label>
+          <label><span>C2. Fluoride toothpaste helps prevent dental caries.</span><select name="c2_fluoride_prevents"><option value="True">True</option><option value="False">False</option><option value="Don't know">Don't know</option></select></label>
+          <label><span>C3. An adult should supervise/assist toothbrushing.</span><select name="c3_adult_supervise"><option value="True">True</option><option value="False">False</option><option value="Don't know">Don't know</option></select></label>
+          <label><span>C4. Frequent sugary snacks/drinks increase caries risk.</span><select name="c4_sugar_risk"><option value="True">True</option><option value="False">False</option><option value="Don't know">Don't know</option></select></label>
+          <label><span>C5. Regular dental check-ups are needed without toothache.</span><select name="c5_regular_checkups"><option value="True">True</option><option value="False">False</option><option value="Don't know">Don't know</option></select></label>
+          <label><span>C6. Confident supervising your child's daily oral hygiene?</span><select name="c6_parent_confident"><option value="Yes">Yes</option><option value="No">No</option><option value="Not sure">Not sure</option></select></label>
+        </div>
+        <div class="btn-row"><button type="submit" class="btn btn-primary">Save Sections A &amp; C</button></div>
+      </form>
+    </section>
+
+    <!-- TAB 4: FEEDBACK -->
+    <section id="tab-p-feedback" class="tab-panel">
+      <form id="p-form-feedback" class="card">
+        <div class="row-between">
+          <div>
+            <h2>8-Week App Feedback (Section E)</h2>
+            <p class="card-desc">1 = Strongly disagree &middot; 5 = Strongly agree</p>
+          </div>
+          <label><span>Date</span><input type="date" name="submitted_date" required /></label>
+        </div>
+        <div id="p-likert-container" class="likert-list"></div>
+        <div class="form-grid" style="margin-top:1rem;">
+          <label class="span-2"><span>1. What difficulties did you face while using the application?</span><textarea name="open_difficulties" rows="2"></textarea></label>
+          <label class="span-2"><span>2. What improvements would you suggest?</span><textarea name="open_improvements" rows="2"></textarea></label>
+        </div>
+        <div class="btn-row"><button type="submit" class="btn btn-primary">Submit Feedback</button></div>
+      </form>
+    </section>
+  </main>
+
+  <script src="/parent.js"></script>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});</script>
+</body>
+</html>

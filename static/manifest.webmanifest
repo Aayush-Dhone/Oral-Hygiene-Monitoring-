@@ -1,0 +1,17 @@
+{
+  "name": "Oral Hygiene Monitor",
+  "short_name": "OralHygiene",
+  "description": "AI-Based Oral Hygiene App for Children Aged 4-8 Years",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f0f6fb",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

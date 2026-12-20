@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: oral-hygiene-monitor
+    runtime: python
+    buildCommand: ""
+    startCommand: "python server.py"
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: ADMIN_PIN
+        value: "1234"
