@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,6 +11,7 @@
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
+
 <body>
   <header class="app-header">
     <div class="brand">
@@ -29,7 +31,9 @@
 
   <main class="container">
     <div class="notice-banner">
-      <strong>Privacy &amp; Safety:</strong> Enter your child's <strong>Patient Name</strong> and <strong>Age (4–8 years)</strong> to open their profile (avoid uploading full-face photos). This app provides oral health education only and does not diagnose disease or replace your dentist/doctor.
+      <strong>Privacy &amp; Safety:</strong> Enter your child's <strong>Patient Name</strong> and <strong>Age (4–8
+        years)</strong> to open their profile (avoid uploading full-face photos). This app provides oral health
+      education only and does not diagnose disease or replace your dentist/doctor.
     </div>
 
     <div class="card">
@@ -61,8 +65,11 @@
           <h2>2-Minute Guided Brushing Timer</h2>
           <div class="timer-box">
             <div id="p-timer-display" class="timer-display">02:00</div>
-            <div id="p-timer-step" class="timer-step">Ready? Put a small amount of fluoride toothpaste on the brush!</div>
-            <div class="progress"><div id="p-timer-progress" class="progress-fill g1"></div></div>
+            <div id="p-timer-step" class="timer-step">Ready? Put a small amount of fluoride toothpaste on the brush!
+            </div>
+            <div class="progress">
+              <div id="p-timer-progress" class="progress-fill g1"></div>
+            </div>
             <div class="btn-row center">
               <button type="button" id="p-timer-start" class="btn btn-primary">Start</button>
               <button type="button" id="p-timer-pause" class="btn btn-outline">Pause</button>
@@ -76,12 +83,14 @@
               <span id="p-gamify-stars" class="badge">0 Stars &middot; 0d Streak</span>
             </div>
             <div class="quest-grid">
-              <button type="button" class="quest-card" data-quest="twice">1. Brush 2&times;/day (Morning &amp; Bedtime)</button>
+              <button type="button" class="quest-card" data-quest="twice">1. Brush 2&times;/day (Morning &amp;
+                Bedtime)</button>
               <button type="button" class="quest-card" data-quest="fluoride">2. Use Fluoride Toothpaste</button>
               <button type="button" class="quest-card" data-quest="sugar">3. Limit Sugary Snacks</button>
               <button type="button" class="quest-card" data-quest="checkup">4. Regular Dental Check-Ups</button>
             </div>
-            <div id="p-quest-detail" class="tip-pill" style="margin-top:0.55rem;">Tap each card above to complete today's tutorial!</div>
+            <div id="p-quest-detail" class="tip-pill" style="margin-top:0.55rem;">Tap each card above to complete
+              today's tutorial!</div>
 
             <div class="reminder-box">
               <strong>Brushing Reminders (This Device)</strong>
@@ -92,6 +101,25 @@
               </div>
               <span id="p-rem-status" class="kpi-note">Reminders off</span>
             </div>
+
+            <div class="reminder-box" style="margin-top:0.75rem;">
+              <strong>Ask the Oral Hygiene Assistant</strong>
+              <p class="kpi-note" style="margin:0.2rem 0 0.45rem;">Educational answers only (no names sent; does not
+                diagnose).</p>
+              <form id="p-chat-form" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <input id="p-chat-input" maxlength="500" placeholder="Ask about brushing, toothpaste, snacks..."
+                  style="flex:1; min-width:180px;" required />
+                <button type="submit" class="btn btn-primary btn-sm">Ask</button>
+              </form>
+              <div id="p-chat-answer" class="tip-pill hidden" style="margin-top:0.55rem;"></div>
+            </div>
+
+            <div class="reminder-box" style="margin-top:0.75rem;">
+              <strong>Personalized Brushing Tips (Last 7 Days)</strong>
+              <ul id="p-ai-tips" style="margin:0.4rem 0 0; padding-left:1.2rem; font-size:0.82rem;">
+                <li>Sign in to see your child's personalized brushing tips.</li>
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -101,10 +129,16 @@
           <div class="form-grid">
             <label><span>Date *</span><input type="date" name="log_date" required /></label>
             <label><span>Morning brushed? *</span>
-              <select name="morning_brushed"><option value="Yes">Yes</option><option value="No">No</option></select>
+              <select name="morning_brushed">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
             </label>
             <label><span>Night brushed? *</span>
-              <select name="night_brushed"><option value="Yes">Yes</option><option value="No">No</option></select>
+              <select name="night_brushed">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
             </label>
             <label><span>Duration *</span>
               <select name="duration">
@@ -115,10 +149,17 @@
               </select>
             </label>
             <label><span>Adult supervised? *</span>
-              <select name="adult_supervised"><option value="Yes">Yes</option><option value="No">No</option></select>
+              <select name="adult_supervised">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
             </label>
             <label><span>App tutorial completed? *</span>
-              <select name="activity_completed"><option value="Yes">Yes</option><option value="No">No</option><option value="Not assigned">Not assigned</option></select>
+              <select name="activity_completed">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+                <option value="Not assigned">Not assigned</option>
+              </select>
             </label>
             <label><span>Any difficulty today? *</span>
               <select name="difficulty_today">
@@ -130,7 +171,8 @@
               </select>
             </label>
             <label><span>Specify (if Other)</span><input name="difficulty_other" placeholder="Optional" /></label>
-            <label class="span-2"><span>Optional note</span><textarea name="caregiver_note" rows="2" placeholder="Optional note for your dentist"></textarea></label>
+            <label class="span-2"><span>Optional note</span><textarea name="caregiver_note" rows="2"
+                placeholder="Optional note for your dentist"></textarea></label>
           </div>
           <div class="btn-row"><button type="submit" class="btn btn-primary">Save Today's Log</button></div>
         </form>
@@ -142,7 +184,8 @@
       <div class="two-col">
         <form id="p-form-upload" class="card">
           <h2>Upload Brushing / Oral Care File</h2>
-          <p class="card-desc">Share a brushing photo, routine chart, or relevant note (max 5 MB) for your doctor to review.</p>
+          <p class="card-desc">Share a brushing photo, routine chart, or relevant note (max 5 MB) for your doctor to
+            review.</p>
           <div class="form-grid">
             <label><span>Date *</span><input type="date" name="upload_date" required /></label>
             <label><span>Category *</span>
@@ -167,7 +210,14 @@
           <h2>Your Uploaded Files</h2>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Date</th><th>Category</th><th>Caption</th><th>File</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Category</th>
+                  <th>Caption</th>
+                  <th>File</th>
+                </tr>
+              </thead>
               <tbody id="p-uploads-tbody"></tbody>
             </table>
           </div>
@@ -185,7 +235,10 @@
           </div>
           <div class="inline-controls">
             <label><span>Time Point</span>
-              <select name="time_point"><option value="Baseline">Baseline</option><option value="8-week follow-up">8-week follow-up</option></select>
+              <select name="time_point">
+                <option value="Baseline">Baseline</option>
+                <option value="8-week follow-up">8-week follow-up</option>
+              </select>
             </label>
             <label><span>Date</span><input type="date" name="assessed_date" required /></label>
           </div>
@@ -193,44 +246,117 @@
         <h3>Section A: Oral Hygiene Practices</h3>
         <div class="form-grid">
           <label><span>1. How many times does your child brush each day?</span>
-            <select name="a1_brush_freq"><option value="Once">Once</option><option value="Twice">Twice</option><option value="More than twice">More than twice</option><option value="Not every day">Not every day</option></select>
+            <select name="a1_brush_freq">
+              <option value="Once">Once</option>
+              <option value="Twice">Twice</option>
+              <option value="More than twice">More than twice</option>
+              <option value="Not every day">Not every day</option>
+            </select>
           </label>
           <label><span>2. How long does your child brush each time?</span>
-            <select name="a2_brush_duration"><option value="Less than 1 minute">Less than 1 minute</option><option value="1–2 minutes">1–2 minutes</option><option value="More than 2 minutes">More than 2 minutes</option><option value="Not sure">Not sure</option></select>
+            <select name="a2_brush_duration">
+              <option value="Less than 1 minute">Less than 1 minute</option>
+              <option value="1–2 minutes">1–2 minutes</option>
+              <option value="More than 2 minutes">More than 2 minutes</option>
+              <option value="Not sure">Not sure</option>
+            </select>
           </label>
           <label><span>3. Who usually brushes the child's teeth?</span>
-            <select name="a3_who_brushes"><option value="Child independently">Child independently</option><option value="Parent/caregiver">Parent/caregiver</option><option value="Child with parent/caregiver assistance">Child with parent/caregiver assistance</option></select>
+            <select name="a3_who_brushes">
+              <option value="Child independently">Child independently</option>
+              <option value="Parent/caregiver">Parent/caregiver</option>
+              <option value="Child with parent/caregiver assistance">Child with parent/caregiver assistance</option>
+            </select>
           </label>
           <label><span>4. Adult supervision frequency?</span>
-            <select name="a4_adult_supervision"><option value="Every time">Every time</option><option value="Sometimes">Sometimes</option><option value="Never">Never</option></select>
+            <select name="a4_adult_supervision">
+              <option value="Every time">Every time</option>
+              <option value="Sometimes">Sometimes</option>
+              <option value="Never">Never</option>
+            </select>
           </label>
           <label><span>5. Uses fluoride toothpaste?</span>
-            <select name="a5_fluoride_toothpaste"><option value="Yes">Yes</option><option value="No">No</option><option value="Don't know">Don't know</option></select>
+            <select name="a5_fluoride_toothpaste">
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+              <option value="Don't know">Don't know</option>
+            </select>
           </label>
           <label><span>6. Sugary snacks/drinks between meals?</span>
-            <select name="a6_sugary_snacks"><option value="Rarely/never">Rarely/never</option><option value="Once daily">Once daily</option><option value="2 or more times daily">2 or more times daily</option><option value="Don't know">Don't know</option></select>
+            <select name="a6_sugary_snacks">
+              <option value="Rarely/never">Rarely/never</option>
+              <option value="Once daily">Once daily</option>
+              <option value="2 or more times daily">2 or more times daily</option>
+              <option value="Don't know">Don't know</option>
+            </select>
           </label>
           <label><span>7. Brushes before going to bed?</span>
-            <select name="a7_brush_before_bed"><option value="Always">Always</option><option value="Sometimes">Sometimes</option><option value="Never">Never</option></select>
+            <select name="a7_brush_before_bed">
+              <option value="Always">Always</option>
+              <option value="Sometimes">Sometimes</option>
+              <option value="Never">Never</option>
+            </select>
           </label>
           <label><span>8. Child resists brushing?</span>
-            <select name="a8_resist_brushing"><option value="Never">Never</option><option value="Sometimes">Sometimes</option><option value="Often">Often</option></select>
+            <select name="a8_resist_brushing">
+              <option value="Never">Never</option>
+              <option value="Sometimes">Sometimes</option>
+              <option value="Often">Often</option>
+            </select>
           </label>
           <label><span>9. Last dental visit?</span>
-            <select name="a9_last_dental_visit"><option value="Within 6 months">Within 6 months</option><option value="6–12 months ago">6–12 months ago</option><option value="More than 1 year ago">More than 1 year ago</option><option value="Never">Never</option></select>
+            <select name="a9_last_dental_visit">
+              <option value="Within 6 months">Within 6 months</option>
+              <option value="6–12 months ago">6–12 months ago</option>
+              <option value="More than 1 year ago">More than 1 year ago</option>
+              <option value="Never">Never</option>
+            </select>
           </label>
           <label><span>10. Main difficulty?</span>
-            <select name="a10_main_difficulty"><option value="No difficulty">No difficulty</option><option value="Child refuses">Child refuses</option><option value="Child forgets">Child forgets</option><option value="Lack of time">Lack of time</option><option value="Caregiver unavailable">Caregiver unavailable</option><option value="Other">Other</option></select>
+            <select name="a10_main_difficulty">
+              <option value="No difficulty">No difficulty</option>
+              <option value="Child refuses">Child refuses</option>
+              <option value="Child forgets">Child forgets</option>
+              <option value="Lack of time">Lack of time</option>
+              <option value="Caregiver unavailable">Caregiver unavailable</option>
+              <option value="Other">Other</option>
+            </select>
           </label>
         </div>
         <h3>Section C: Knowledge &amp; Awareness</h3>
         <div class="form-grid">
-          <label><span>C1. Brushing twice daily is recommended for children.</span><select name="c1_twice_daily"><option value="True">True</option><option value="False">False</option><option value="Don't know">Don't know</option></select></label>
-          <label><span>C2. Fluoride toothpaste helps prevent dental caries.</span><select name="c2_fluoride_prevents"><option value="True">True</option><option value="False">False</option><option value="Don't know">Don't know</option></select></label>
-          <label><span>C3. An adult should supervise/assist toothbrushing.</span><select name="c3_adult_supervise"><option value="True">True</option><option value="False">False</option><option value="Don't know">Don't know</option></select></label>
-          <label><span>C4. Frequent sugary snacks/drinks increase caries risk.</span><select name="c4_sugar_risk"><option value="True">True</option><option value="False">False</option><option value="Don't know">Don't know</option></select></label>
-          <label><span>C5. Regular dental check-ups are needed without toothache.</span><select name="c5_regular_checkups"><option value="True">True</option><option value="False">False</option><option value="Don't know">Don't know</option></select></label>
-          <label><span>C6. Confident supervising your child's daily oral hygiene?</span><select name="c6_parent_confident"><option value="Yes">Yes</option><option value="No">No</option><option value="Not sure">Not sure</option></select></label>
+          <label><span>C1. Brushing twice daily is recommended for children.</span><select name="c1_twice_daily">
+              <option value="True">True</option>
+              <option value="False">False</option>
+              <option value="Don't know">Don't know</option>
+            </select></label>
+          <label><span>C2. Fluoride toothpaste helps prevent dental caries.</span><select name="c2_fluoride_prevents">
+              <option value="True">True</option>
+              <option value="False">False</option>
+              <option value="Don't know">Don't know</option>
+            </select></label>
+          <label><span>C3. An adult should supervise/assist toothbrushing.</span><select name="c3_adult_supervise">
+              <option value="True">True</option>
+              <option value="False">False</option>
+              <option value="Don't know">Don't know</option>
+            </select></label>
+          <label><span>C4. Frequent sugary snacks/drinks increase caries risk.</span><select name="c4_sugar_risk">
+              <option value="True">True</option>
+              <option value="False">False</option>
+              <option value="Don't know">Don't know</option>
+            </select></label>
+          <label><span>C5. Regular dental check-ups are needed without toothache.</span><select
+              name="c5_regular_checkups">
+              <option value="True">True</option>
+              <option value="False">False</option>
+              <option value="Don't know">Don't know</option>
+            </select></label>
+          <label><span>C6. Confident supervising your child's daily oral hygiene?</span><select
+              name="c6_parent_confident">
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+              <option value="Not sure">Not sure</option>
+            </select></label>
         </div>
         <div class="btn-row"><button type="submit" class="btn btn-primary">Save Sections A &amp; C</button></div>
       </form>
@@ -248,15 +374,19 @@
         </div>
         <div id="p-likert-container" class="likert-list"></div>
         <div class="form-grid" style="margin-top:1rem;">
-          <label class="span-2"><span>1. What difficulties did you face while using the application?</span><textarea name="open_difficulties" rows="2"></textarea></label>
-          <label class="span-2"><span>2. What improvements would you suggest?</span><textarea name="open_improvements" rows="2"></textarea></label>
+          <label class="span-2"><span>1. What difficulties did you face while using the application?</span><textarea
+              name="open_difficulties" rows="2"></textarea></label>
+          <label class="span-2"><span>2. What improvements would you suggest?</span><textarea name="open_improvements"
+              rows="2"></textarea></label>
         </div>
         <div class="btn-row"><button type="submit" class="btn btn-primary">Submit Feedback</button></div>
       </form>
     </section>
   </main>
 
+  <script src="/photo_check.js"></script>
   <script src="/parent.js"></script>
-  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});</script>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => { });</script>
 </body>
+
 </html>

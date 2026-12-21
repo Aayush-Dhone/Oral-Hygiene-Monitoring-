@@ -14,18 +14,25 @@ import math
 import mimetypes
 import os
 import sqlite3
+import time
 import uuid
+from collections import defaultdict
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
+import ai_features
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.join(BASE_DIR, "static")
 UPLOADS_DIR = os.path.join(BASE_DIR, "uploads")
 DB_PATH = os.path.join(BASE_DIR, "study_data.db")
 ADMIN_PIN = os.environ.get("ADMIN_PIN", "1234")
+CHAT_RATE_LIMIT = 20
+CHAT_RATE_WINDOW_SEC = 3600
+_CHAT_RATE_LOG: dict[str, list[float]] = defaultdict(list)
 os.makedirs(UPLOADS_DIR, exist_ok=True)
 
 
@@ -345,6 +352,35 @@ class StudyHandler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         path = parsed.path
 
+        if path == "/api/admin/ai/report":
+            pin = self.headers.get("X-Admin-Pin", "").strip()
+            if pin != ADMIN_PIN:
+                return self._send_json({"error": "Invalid or missing Admin PIN"}, 401)
+            with get_conn() as conn:
+                parts = conn.execute("SELECT participant_id, study_group FROM participants").fetchall()
+                clin = conn.execute(
+                    "SELECT participant_id, time_point, pi_score, ohis_score FROM clinical_records"
+                ).fetchall()
+            clin_map: dict[str, dict[str, dict]] = {}
+            for c in clin:
+                clin_map.setdefault(c["participant_id"], {})[c["time_point"]] = {
+                    "pi": c["pi_score"],
+                    "ohis": c["ohis_score"],
+                }
+            rows = []
+            for p in parts:
+                rec = clin_map.get(p["participant_id"], {})
+                b = rec.get("Baseline", {})
+                f = rec.get("8-week follow-up", {})
+                rows.append({
+                    "group": p["study_group"],
+                    "pi_0": b.get("pi"),
+                    "pi_8": f.get("pi"),
+                    "ohis_0": b.get("ohis"),
+                    "ohis_8": f.get("ohis"),
+                })
+            return self._send_json(ai_features.report(rows))
+
         if path == "/api/summary":
             with get_conn() as conn:
                 return self._send_json(compute_dashboard_summary(conn))
@@ -353,6 +389,29 @@ class StudyHandler(BaseHTTPRequestHandler):
             with get_conn() as conn:
                 rows = [dict(r) for r in conn.execute("SELECT * FROM participants ORDER BY created_at DESC").fetchall()]
             return self._send_json({"participants": rows})
+
+        if path == "/api/ai/tips":
+            qs = parse_qs(parsed.query)
+            pid = (qs.get("participant_id") or [""])[0].strip()
+            if not pid:
+                return self._send_json({"error": "Parent sign-in required"}, 401)
+            with get_conn() as conn:
+                exists = conn.execute("SELECT 1 FROM participants WHERE participant_id = ?", (pid,)).fetchone()
+                if not exists:
+                    return self._send_json({"error": "Signed-in participant not found"}, 401)
+                rows = conn.execute(
+                    "SELECT log_date, morning_brushed, night_brushed FROM daily_logs WHERE participant_id = ?",
+                    (pid,),
+                ).fetchall()
+            checkins = [
+                {
+                    "date": r["log_date"],
+                    "morning": r["morning_brushed"] == "Yes",
+                    "night": r["night_brushed"] == "Yes",
+                }
+                for r in rows
+            ]
+            return self._send_json({"tips": ai_features.recommend(checkins)})
 
         if path == "/api/participants/lookup":
             qs = parse_qs(parsed.query)
@@ -717,6 +776,27 @@ class StudyHandler(BaseHTTPRequestHandler):
                     (pid, data.get("upload_date", now[:10]), category, caption, safe_name, mime, now),
                 )
             return self._send_json({"ok": True, "filename": safe_name}, 201)
+
+        if self.path == "/api/ai/chat":
+            pid = str(data.get("participant_id", "")).strip()
+            question = str(data.get("question", "")).strip()
+            if not pid:
+                return self._send_json({"error": "Parent sign-in required"}, 401)
+            if not question:
+                return self._send_json({"error": "Please enter a question"}, 400)
+            with get_conn() as conn:
+                exists = conn.execute("SELECT 1 FROM participants WHERE participant_id = ?", (pid,)).fetchone()
+            if not exists:
+                return self._send_json({"error": "Signed-in participant not found"}, 401)
+            now_ts = time.time()
+            recent = [t for t in _CHAT_RATE_LOG[pid] if now_ts - t < CHAT_RATE_WINDOW_SEC]
+            if len(recent) >= CHAT_RATE_LIMIT:
+                _CHAT_RATE_LOG[pid] = recent
+                return self._send_json({"error": "Hourly chat limit reached. Please try again later."}, 429)
+            recent.append(now_ts)
+            _CHAT_RATE_LOG[pid] = recent
+            # Send only the question text (no names or IDs)
+            return self._send_json(ai_features.chat(question))
 
         return self._send_json({"error": "Unknown endpoint"}, 404)
 

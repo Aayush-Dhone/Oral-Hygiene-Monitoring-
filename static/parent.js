@@ -68,6 +68,16 @@ async function loadParentProfile(pid) {
     document.getElementById("p-uploads-tbody").innerHTML = ups.length
       ? ups.map((u) => `<tr><td>${esc(u.upload_date)}</td><td>${esc(u.category)}</td><td>${esc(u.caption || "—")}</td><td><a href="/uploads/${encodeURIComponent(u.filename)}" target="_blank" rel="noopener">View</a></td></tr>`).join("")
       : `<tr><td colspan="4" style="color:var(--muted);">No files uploaded yet.</td></tr>`;
+
+    // Load personalized brushing tips for this child only
+    const tipsRes = await api(`/api/ai/tips?participant_id=${encodeURIComponent(pid)}`);
+    const tipsEl = document.getElementById("p-ai-tips");
+    tipsEl.innerHTML = "";
+    (tipsRes.tips || []).forEach((t) => {
+      const li = document.createElement("li");
+      li.textContent = t;
+      tipsEl.appendChild(li);
+    });
   } catch (err) {
     showToast(err.message, true);
   }
@@ -116,7 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("p-rem-save").addEventListener("click", async () => {
     const cfg = { enabled: true, morning: document.getElementById("p-rem-morning").value, night: document.getElementById("p-rem-night").value };
     localStorage.setItem("oh_reminders", JSON.stringify(cfg));
-    if ("Notification" in window && Notification.permission === "default") await Notification.requestPermission().catch(() => {});
+    if ("Notification" in window && Notification.permission === "default") await Notification.requestPermission().catch(() => { });
     document.getElementById("p-rem-status").textContent = `Active: ${cfg.morning} & ${cfg.night}`;
     showToast("Reminders saved on this device.");
   });
@@ -144,6 +154,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const needPid = () => { if (!pState.pid) { showToast("Please enter Patient Name and Age first.", true); return false; } return true; };
 
+  document.getElementById("p-chat-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!needPid()) return;
+    const inp = document.getElementById("p-chat-input");
+    const ansEl = document.getElementById("p-chat-answer");
+    const question = inp.value.trim();
+    if (!question) return;
+    try {
+      const res = await api("/api/ai/chat", {
+        method: "POST",
+        body: JSON.stringify({ participant_id: pState.pid, question }),
+      });
+      ansEl.textContent = res.answer || "Please ask your dentist.";
+      ansEl.classList.remove("hidden");
+      inp.value = "";
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  });
+
   document.getElementById("p-form-daily").addEventListener("submit", async (e) => {
     e.preventDefault(); if (!needPid()) return;
     try { await api("/api/daily-log", { method: "POST", body: JSON.stringify({ ...formToObj(e.target), participant_id: pState.pid }) }); showToast("Daily log saved!"); loadParentProfile(pState.pid); }
@@ -168,6 +198,18 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault(); if (!needPid()) return;
     const file = document.getElementById("p-upload-file").files[0];
     if (!file) return;
+    if (file.type && file.type.startsWith("image/") && typeof checkPhoto === "function") {
+      try {
+        const check = await checkPhoto(file);
+        if (!check.ok) {
+          showToast(check.message, true);
+          return;
+        }
+      } catch (err) {
+        showToast("Could not check photo quality; please try another image.", true);
+        return;
+      }
+    }
     const reader = new FileReader();
     reader.onload = async () => {
       try {

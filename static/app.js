@@ -528,6 +528,20 @@ function setupTimer() {
 }
 
 function setupForms() {
+  document.getElementById("btn-ai-report")?.addEventListener("click", async () => {
+    const box = document.getElementById("ai-report-box");
+    const pin = sessionStorage.getItem("oh_admin_pin") || "";
+    try {
+      const res = await api("/api/admin/ai/report", {
+        headers: { "Content-Type": "application/json", "X-Admin-Pin": pin },
+      });
+      box.textContent = `${res.draft}\n\nAggregate Statistics:\n${JSON.stringify(res.statistics, null, 2)}\n\n(${res.note})`;
+      box.classList.remove("hidden");
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  });
+
   document.getElementById("btn-go-enroll")?.addEventListener("click", () => {
     document.querySelector('.tab-btn[data-tab="registry"]')?.click();
     document.querySelector('#form-participant input[name="patient_name"]')?.focus();
@@ -686,6 +700,7 @@ function setupAdminLock() {
     try {
       await api("/api/admin/login", { method: "POST", body: JSON.stringify({ pin }) });
       sessionStorage.setItem("oh_admin_ok", "1");
+      sessionStorage.setItem("oh_admin_pin", pin);
       lock.classList.add("hidden");
       showToast("Doctor/Admin portal unlocked.");
     } catch (err) {

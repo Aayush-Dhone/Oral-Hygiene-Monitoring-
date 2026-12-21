@@ -125,15 +125,17 @@
       </div>
 
       <div class="card">
-        <h2>Export Study Data (CSV)</h2>
-        <p class="card-desc">Download de-identified study tables for statistical analysis.</p>
+        <h2>Export Study Data &amp; AI Results Draft</h2>
+        <p class="card-desc">Download de-identified study tables for statistical analysis, or generate an aggregate results draft (no names/IDs sent).</p>
         <div class="btn-row">
           <a class="btn btn-outline" href="/api/export?table=participants">Participants + Sec B</a>
           <a class="btn btn-outline" href="/api/export?table=practice_kap">Sec A &amp; C (Practices/KAP)</a>
           <a class="btn btn-outline" href="/api/export?table=daily_logs">Sec D (Daily Logs)</a>
           <a class="btn btn-outline" href="/api/export?table=post_feedback">Sec E (Post Feedback)</a>
           <a class="btn btn-outline" href="/api/export?table=clinical_records">Sec F (Clinical Scores)</a>
+          <button type="button" id="btn-ai-report" class="btn btn-primary">Generate AI Results Draft</button>
         </div>
+        <div id="ai-report-box" class="tip-pill hidden" style="margin-top:0.85rem; white-space:pre-wrap;"></div>
       </div>
     </section>
 
