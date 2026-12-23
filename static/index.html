@@ -40,6 +40,14 @@
     </div>
 
     <div class="card">
+      <div class="row-between" style="margin-bottom:0.65rem; align-items:center;">
+        <div class="btn-row" style="margin-top:0;">
+          <button type="button" id="btn-mode-signin" class="btn btn-primary btn-sm">Sign In (Existing)</button>
+          <button type="button" id="btn-mode-signup" class="btn btn-outline btn-sm">New Child Sign Up</button>
+        </div>
+        <span id="parent-profile-badge" class="meta-chip">Not signed in</span>
+      </div>
+
       <form id="parent-signin-form" class="row-between" style="margin-bottom:0; align-items:flex-end;">
         <label style="flex:1.5; min-width:200px;">
           <span>Patient Name *</span>
@@ -50,7 +58,42 @@
           <input type="number" id="parent-age-input" min="4" max="8" required placeholder="6" />
         </label>
         <button type="submit" class="btn btn-primary">Open Child Profile</button>
-        <span id="parent-profile-badge" class="meta-chip">Not signed in</span>
+      </form>
+
+      <form id="parent-signup-form" class="hidden" style="margin-top:0.5rem;">
+        <div class="form-grid">
+          <label>
+            <span>Child's Patient Name *</span>
+            <input name="patient_name" required placeholder="e.g., Aarav Sharma" />
+          </label>
+          <label>
+            <span>Age (4–8 years) *</span>
+            <input type="number" name="age_years" min="4" max="8" required value="6" />
+          </label>
+          <label>
+            <span>Study Group *</span>
+            <select name="study_group" required>
+              <option value="Group 1">Group 1: Normal child</option>
+              <option value="Group 2">Group 2: Hemolytic anemia</option>
+            </select>
+          </label>
+          <label>
+            <span>Respondent *</span>
+            <select name="respondent" required>
+              <option value="Mother">Mother</option>
+              <option value="Father">Father</option>
+              <option value="Other caregiver">Other caregiver</option>
+            </select>
+          </label>
+        </div>
+        <div class="check-list" style="margin-top:0.65rem; font-size:0.82rem;">
+          <label class="check-row"><input type="checkbox" name="smartphone_access" required /> <span>Child has access to a smartphone or tablet.</span></label>
+          <label class="check-row"><input type="checkbox" name="parent_consent" required /> <span>I give parent/guardian informed consent to participate.</span></label>
+          <label class="check-row"><input type="checkbox" name="no_exclusions" required /> <span>Confirmed no cognitive/physical disabilities preventing use or other major systemic illnesses.</span></label>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">Complete Sign Up &amp; Start</button>
+        </div>
       </form>
     </div>
 

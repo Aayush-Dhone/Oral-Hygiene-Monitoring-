@@ -131,8 +131,26 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast("Reminders saved on this device.");
   });
 
+  // Toggle Sign In vs New Child Sign Up
+  const signinForm = document.getElementById("parent-signin-form");
+  const signupForm = document.getElementById("parent-signup-form");
+  const btnIn = document.getElementById("btn-mode-signin");
+  const btnUp = document.getElementById("btn-mode-signup");
+  btnIn.addEventListener("click", () => {
+    signinForm.classList.remove("hidden");
+    signupForm.classList.add("hidden");
+    btnIn.className = "btn btn-primary btn-sm";
+    btnUp.className = "btn btn-outline btn-sm";
+  });
+  btnUp.addEventListener("click", () => {
+    signupForm.classList.remove("hidden");
+    signinForm.classList.add("hidden");
+    btnUp.className = "btn btn-primary btn-sm";
+    btnIn.className = "btn btn-outline btn-sm";
+  });
+
   // Sign in by Patient Name + Age
-  document.getElementById("parent-signin-form").addEventListener("submit", async (e) => {
+  signinForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = document.getElementById("parent-name-input").value.trim();
     const age = document.getElementById("parent-age-input").value.trim();
@@ -141,6 +159,27 @@ document.addEventListener("DOMContentLoaded", () => {
       localStorage.setItem("oh_parent_name", name);
       localStorage.setItem("oh_parent_age", age);
       await loadParentProfile(res.participant_id);
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  });
+
+  // New Child Sign Up (self-enrollment)
+  signupForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const payload = formToObj(e.target);
+    e.target.querySelectorAll('input[type="checkbox"][name]').forEach((cb) => {
+      payload[cb.name] = cb.checked;
+    });
+    payload.assessment_date = TODAY();
+    payload.age_months = 0;
+    try {
+      const res = await api("/api/participants", { method: "POST", body: JSON.stringify(payload) });
+      localStorage.setItem("oh_parent_name", payload.patient_name);
+      localStorage.setItem("oh_parent_age", String(payload.age_years));
+      await loadParentProfile(res.participant_id);
+      showToast("Child enrolled and signed in!");
+      btnIn.click();
     } catch (err) {
       showToast(err.message, true);
     }

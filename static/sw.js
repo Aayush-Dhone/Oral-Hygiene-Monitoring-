@@ -1,4 +1,4 @@
-const CACHE_NAME = "oh-monitor-v6";
+const CACHE_NAME = "oh-monitor-v7";
 const SHELL_ASSETS = ["/", "/styles.css", "/parent.js", "/photo_check.js", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {
