@@ -521,27 +521,28 @@ window.tailwind.config = {
 };
 </script>
 <style>
-  body { background: radial-gradient(circle at top, #1E1B2E 0%, #0B0B12 65%, #060608 100%) !important; color: #F8FAFC !important; }
-  .bg-light-background { background: transparent !important; }
-  .bg-light-surface-container-lowest { background: rgba(24, 24, 36, 0.85) !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-color: rgba(255, 255, 255, 0.12) !important; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
-  .bg-light-surface-container-low { background: rgba(34, 33, 50, 0.85) !important; border-color: rgba(255, 255, 255, 0.1) !important; }
-  .bg-light-surface-container { background: rgba(46, 44, 68, 0.85) !important; }
-  .bg-light-surface-container-high { background: #2B293D !important; }
-  .bg-light-primary { background: linear-gradient(135deg, #8B6FD6 0%, #5B4394 100%) !important; box-shadow: 0 6px 20px rgba(139, 111, 214, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
-  .bg-light-primary-container { background: rgba(104, 80, 162, 0.35) !important; }
-  .bg-light-secondary { background: linear-gradient(135deg, #D95B8A 0%, #9E2E58 100%) !important; }
-  .bg-light-secondary-container { background: rgba(199, 85, 126, 0.25) !important; }
-  .bg-light-tertiary { background: linear-gradient(145deg, #2B2B3B 0%, #111118 100%) !important; border: 1px solid rgba(255, 255, 255, 0.15) !important; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
-  .bg-light-success-container { background: rgba(0, 110, 45, 0.35) !important; }
-  .text-light-on-primary, .text-light-on-secondary, .text-light-on-tertiary { color: #FFFFFF !important; }
-  .text-light-on-primary-container { color: #E9DDFF !important; }
-  .text-light-on-secondary-container { color: #FFDADB !important; }
-  .text-light-on-surface, .text-light-on-background { color: #F8FAFC !important; }
-  .text-light-on-surface-variant { color: #B8B5C4 !important; }
-  .text-light-primary { color: #C9B6FF !important; }
-  .text-light-secondary { color: #FF9EBA !important; }
-  .border-light-outline-variant { border-color: rgba(255, 255, 255, 0.14) !important; }
-  input, select, textarea { background: rgba(15, 15, 24, 0.85) !important; color: #F8FAFC !important; border-color: rgba(255, 255, 255, 0.18) !important; }
+  body { background-color: #F1E9F5 !important; color: #060608 !important; }
+  .bg-light-background { background-color: #F1E9F5 !important; }
+  .bg-light-surface-container-lowest { background-color: #FFFFFF !important; }
+  .bg-light-surface-container-low { background-color: #F6EEFD !important; }
+  .bg-light-surface-container { background-color: #E9DDFF !important; }
+  .bg-light-surface-container-high { background-color: #E5E1EC !important; }
+  .bg-light-primary { background-color: #6850A2 !important; }
+  .bg-light-primary-container { background-color: #E9DDFF !important; }
+  .bg-light-secondary { background-color: #A13760 !important; }
+  .bg-light-secondary-container { background-color: #FFDADB !important; }
+  .bg-light-tertiary { background-color: #060608 !important; }
+  .bg-light-success-container { background-color: #C5FFC8 !important; }
+  .text-light-on-primary { color: #FFFFFF !important; }
+  .text-light-on-primary-container { color: #23005C !important; }
+  .text-light-on-secondary { color: #FFFFFF !important; }
+  .text-light-on-secondary-container { color: #380B12 !important; }
+  .text-light-on-tertiary { color: #FFFFFF !important; }
+  .text-light-on-surface, .text-light-on-background { color: #060608 !important; }
+  .text-light-on-surface-variant { color: #54525B !important; }
+  .text-light-primary { color: #6850A2 !important; }
+  .text-light-secondary { color: #A13760 !important; }
+  .border-light-outline-variant { border-color: #E5E1EC !important; }
 </style>
 """
             if "<head>" in html_text:
