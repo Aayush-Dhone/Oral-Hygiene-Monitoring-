@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smarter Dental AI — Oral Care Quest &amp; Reminders</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../design-systems/smarter-dental-ai/tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto flex flex-col relative pb-24">
+
+    <!-- Mobile Top Header -->
+    <header class="px-page-margin pt-4 pb-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full bg-obsidian text-light-on-tertiary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dentistry</span>
+        </div>
+        <div>
+          <span class="font-headline text-title-lg text-light-on-surface block" data-design-text-token="title-lg">Oral Care Quest</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Maya Lin · 6 yrs · Group 1 Normal</span>
+        </div>
+      </div>
+      <a href="../mobile-checkin/MobileCheckIn.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-sm">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
+        <span data-design-text-token="label-sm">Check-In</span>
+      </a>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-gutter-md flex-1">
+
+      <!-- Stars & Streak Pastel Hero -->
+      <section aria-label="Stars and streak summary" class="bg-light-primary-container text-light-on-primary-container rounded-xl p-gutter-lg flex items-center justify-between gap-3">
+        <div>
+          <span class="font-label text-label-sm text-light-primary block" data-design-text-token="label-sm">7-Day Brushing Streak</span>
+          <p id="mobile-stars-text" class="font-headline text-headline-lg text-light-on-primary-container tabular-nums" data-design-text-token="headline-lg">140 Stars</p>
+          <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">2 of 4 daily quests finished</span>
+        </div>
+        <div class="w-14 h-14 rounded-full bg-light-surface-container-lowest flex items-center justify-center shadow-sm shrink-0">
+          <span class="material-symbols-outlined text-[30px] text-light-secondary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+        </div>
+      </section>
+
+      <!-- 4 Gamified Quest Cards -->
+      <section aria-label="Daily oral care quests" class="flex flex-col gap-2.5">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Today's 4 Quests</h2>
+
+        <div role="button" tabindex="0" onclick="toggleMobileQuest(this, 10)" data-done="true" class="bg-light-surface-container-lowest border border-light-primary rounded-xl p-3.5 flex items-center justify-between gap-3 cursor-pointer">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">wb_sunny</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Morning Sparkle</h3>
+              <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">+10 Stars · Brush 2 min after breakfast</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[22px] text-light-primary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+        </div>
+
+        <div role="button" tabindex="0" onclick="toggleMobileQuest(this, 10)" data-done="false" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-3.5 flex items-center justify-between gap-3 cursor-pointer">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-secondary-95 text-light-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cleaning_services</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Gentle Gum Sweep</h3>
+              <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">+10 Stars · Soft-bristle sweep</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[22px] text-light-outline" aria-hidden="true">radio_button_unchecked</span>
+        </div>
+
+        <div role="button" tabindex="0" onclick="toggleMobileQuest(this, 15)" data-done="false" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-3.5 flex items-center justify-between gap-3 cursor-pointer">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-secondary-95 text-light-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bedtime</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Bedtime Shield</h3>
+              <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">+15 Stars · 2 min fluoride brush</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[22px] text-light-outline" aria-hidden="true">radio_button_unchecked</span>
+        </div>
+
+        <div role="button" tabindex="0" onclick="toggleMobileQuest(this, 5)" data-done="true" class="bg-light-surface-container-lowest border border-light-primary rounded-xl p-3.5 flex items-center justify-between gap-3 cursor-pointer">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">water_drop</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Water Rinse Hero</h3>
+              <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">+5 Stars · Rinse after snacks</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[22px] text-light-primary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+        </div>
+      </section>
+
+      <!-- Local Brushing Reminders -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Local Brushing Reminders</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">On device</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-light-surface-container-low rounded-md p-3 flex items-center justify-between">
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Morning</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">07:30</span>
+            </div>
+            <input type="checkbox" checked aria-label="Morning reminder" class="h-5 w-5 rounded border-light-outline text-light-primary focus:ring-light-primary">
+          </div>
+          <div class="bg-light-surface-container-low rounded-md p-3 flex items-center justify-between">
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Bedtime</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">20:00</span>
+            </div>
+            <input type="checkbox" checked aria-label="Bedtime reminder" class="h-5 w-5 rounded border-light-outline text-light-primary focus:ring-light-primary">
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Floating Obsidian Bottom Navigation -->
+    <nav aria-label="Mobile app navigation" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] bg-obsidian text-light-on-tertiary rounded-full p-1.5 shadow-[0_12px_28px_-4px_rgba(6,6,8,0.3)] z-40 grid grid-cols-4 gap-1">
+      <a href="../mobile-home/MobileHome.html" class="flex flex-col items-center justify-center py-1.5 rounded-full text-light-outline-variant hover:text-light-on-tertiary font-label text-label-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../mobile-quest/MobileQuest.html" class="flex flex-col items-center justify-center py-1.5 rounded-full bg-lavender text-obsidian font-label text-label-sm">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">star</span>
+        <span data-design-text-token="label-sm">Quest</span>
+      </a>
+      <a href="../mobile-checkin/MobileCheckIn.html" class="flex flex-col items-center justify-center py-1.5 rounded-full text-light-outline-variant hover:text-light-on-tertiary font-label text-label-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">task_alt</span>
+        <span data-design-text-token="label-sm">Check-In</span>
+      </a>
+      <a href="../mobile-doctor-dashboard/MobileDoctorDashboard.html" class="flex flex-col items-center justify-center py-1.5 rounded-full text-light-outline-variant hover:text-light-on-tertiary font-label text-label-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+        <span data-design-text-token="label-sm">Doctor</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    let mobileStars = 140;
+    function toggleMobileQuest(el, pts) {
+      const done = el.getAttribute('data-done') === 'true';
+      el.setAttribute('data-done', String(!done));
+      mobileStars += done ? -pts : pts;
+      document.getElementById('mobile-stars-text').textContent = `${mobileStars} Stars`;
+    }
+  </script>
+</body>
+</html>

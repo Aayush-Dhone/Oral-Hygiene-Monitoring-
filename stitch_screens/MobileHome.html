@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smarter Dental AI — Home &amp; Brushing Timer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../design-systems/smarter-dental-ai/tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto flex flex-col relative pb-24">
+
+    <!-- Mobile Top Header -->
+    <header class="px-page-margin pt-4 pb-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full bg-obsidian text-light-on-tertiary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dentistry</span>
+        </div>
+        <div>
+          <span class="font-headline text-title-lg text-light-on-surface block" data-design-text-token="title-lg">Smarter Dental AI</span>
+          <span id="active-child-subtitle" class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Maya Lin · 6 yrs · Group 1 Normal</span>
+        </div>
+      </div>
+      <a href="../mobile-doctor-dashboard/MobileDoctorDashboard.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-sm">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">clinical_notes</span>
+        <span data-design-text-token="label-sm">Doctor</span>
+      </a>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="px-page-margin flex flex-col gap-gutter-md flex-1">
+
+      <!-- Patient Name & Age Sign-In Pill Card -->
+      <section aria-label="Patient profile sign-in" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md shadow-[0_8px_24px_-4px_rgba(6,6,8,0.06)]">
+        <form onsubmit="handleMobileSignIn(event)" class="flex items-center gap-2">
+          <label for="mobile-name-input" class="sr-only">Patient Name</label>
+          <input id="mobile-name-input" type="text" value="Maya Lin" placeholder="Patient Name" aria-label="Patient Name" class="flex-1 min-w-0 px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          <label for="mobile-age-input" class="sr-only">Age (years)</label>
+          <input id="mobile-age-input" type="number" min="4" max="8" value="6" aria-label="Age (years)" class="w-14 px-2 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface text-center tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          <button type="submit" class="px-3.5 py-2 rounded-md bg-obsidian text-light-on-tertiary font-label text-label-md shrink-0 hover:bg-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Switch</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- AI Smart Scan & Oral Health Hero Card (Dribbble Obsidian + Pastel Accent) -->
+      <section aria-label="AI Oral Health Overview" class="bg-obsidian text-light-on-tertiary rounded-xl p-gutter-lg flex flex-col gap-3 shadow-[0_12px_28px_-6px_rgba(6,6,8,0.22)]">
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-lavender text-obsidian font-label text-label-sm">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-sm">AI Smart Scan</span>
+          </span>
+          <span class="px-2.5 py-1 rounded-full bg-rose-pastel text-obsidian font-label text-label-sm" data-design-text-token="label-sm">Ages 4–8 Study</span>
+        </div>
+
+        <div class="flex items-end justify-between gap-3 pt-1">
+          <div>
+            <span class="font-label text-label-sm text-light-outline-variant block" data-design-text-token="label-sm">Oral Hygiene Score</span>
+            <p class="font-headline text-display-lg-mobile text-light-on-tertiary tabular-nums" data-design-text-token="display-lg-mobile">92 <span class="text-title-md text-lavender">/ 100</span></p>
+          </div>
+          <a href="../mobile-checkin/MobileCheckIn.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-container-lowest text-obsidian font-label text-label-md shrink-0 hover:bg-primary-95 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_camera</span>
+            <span data-design-text-token="label-md">Scan Teeth</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <div class="rounded-md bg-light-on-surface-variant/30 px-3 py-2">
+            <span class="font-label text-label-sm text-light-outline-variant block" data-design-text-token="label-sm">Gum Health</span>
+            <span class="font-title text-title-md text-light-on-tertiary" data-design-text-token="title-md">Calm · Low Risk</span>
+          </div>
+          <div class="rounded-md bg-light-on-surface-variant/30 px-3 py-2">
+            <span class="font-label text-label-sm text-light-outline-variant block" data-design-text-token="label-sm">Daily Streak</span>
+            <span class="font-title text-title-md text-rose-pastel tabular-nums" data-design-text-token="title-md">7 Days · 140★</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2-Minute Guided Brushing Timer Card -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg shadow-[0_8px_24px_-4px_rgba(6,6,8,0.06)] flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-2">
+          <div>
+            <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">2-Min Brushing Timer</h1>
+            <p id="mobile-quadrant-label" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Quadrant 1 of 4 · Upper Right</p>
+          </div>
+          <button type="button" onclick="resetMobileTimer()" aria-label="Reset timer" class="w-9 h-9 rounded-full bg-light-surface-container-low text-light-primary flex items-center justify-center hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          </button>
+        </header>
+
+        <div class="bg-light-surface-container-low rounded-lg p-gutter-md flex items-center justify-between gap-3">
+          <div>
+            <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Time Left</span>
+            <p id="mobile-timer-display" class="font-mono text-display-lg-mobile text-light-on-surface tabular-nums" data-design-text-token="display-lg-mobile">01:49</p>
+          </div>
+          <button id="mobile-timer-btn" type="button" onclick="toggleMobileTimer()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-obsidian transition-colors duration-state-change">
+            <span id="mobile-timer-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+            <span id="mobile-timer-btn-text" data-design-text-token="label-md">Start Timer</span>
+          </button>
+        </div>
+
+        <!-- 4-Quadrant Progress Bars -->
+        <div class="grid grid-cols-4 gap-1.5">
+          <div class="flex flex-col gap-1">
+            <div class="h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+              <div id="mq1" class="h-full bg-light-primary transition-all duration-progress-smooth" style="width: 36%"></div>
+            </div>
+            <span class="font-label text-label-sm text-light-primary text-center" data-design-text-token="label-sm">Q1</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+              <div id="mq2" class="h-full bg-light-primary transition-all duration-progress-smooth" style="width: 0%"></div>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant text-center" data-design-text-token="label-sm">Q2</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+              <div id="mq3" class="h-full bg-light-primary transition-all duration-progress-smooth" style="width: 0%"></div>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant text-center" data-design-text-token="label-sm">Q3</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+              <div id="mq4" class="h-full bg-light-primary transition-all duration-progress-smooth" style="width: 0%"></div>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant text-center" data-design-text-token="label-sm">Q4</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Educational Support Notice -->
+      <div class="rounded-lg bg-secondary-95 border border-rose-pastel/60 px-3.5 py-2.5 flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-[18px] text-light-secondary shrink-0" aria-hidden="true">shield_lock</span>
+        <span class="font-body text-label-sm text-light-on-secondary-container" data-design-text-token="label-sm">Educational Support Only · Not Diagnostic</span>
+      </div>
+    </main>
+
+    <!-- Floating Obsidian Bottom Navigation -->
+    <nav aria-label="Mobile app navigation" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] bg-obsidian text-light-on-tertiary rounded-full p-1.5 shadow-[0_12px_28px_-4px_rgba(6,6,8,0.3)] z-40 grid grid-cols-4 gap-1">
+      <a href="../mobile-home/MobileHome.html" class="flex flex-col items-center justify-center py-1.5 rounded-full bg-lavender text-obsidian font-label text-label-sm">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../mobile-quest/MobileQuest.html" class="flex flex-col items-center justify-center py-1.5 rounded-full text-light-outline-variant hover:text-light-on-tertiary font-label text-label-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">star</span>
+        <span data-design-text-token="label-sm">Quest</span>
+      </a>
+      <a href="../mobile-checkin/MobileCheckIn.html" class="flex flex-col items-center justify-center py-1.5 rounded-full text-light-outline-variant hover:text-light-on-tertiary font-label text-label-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">task_alt</span>
+        <span data-design-text-token="label-sm">Check-In</span>
+      </a>
+      <a href="../mobile-doctor-dashboard/MobileDoctorDashboard.html" class="flex flex-col items-center justify-center py-1.5 rounded-full text-light-outline-variant hover:text-light-on-tertiary font-label text-label-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+        <span data-design-text-token="label-sm">Doctor</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    let remaining = 109;
+    let intervalId = null;
+
+    function renderTimer() {
+      const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+      const s = String(remaining % 60).padStart(2, '0');
+      document.getElementById('mobile-timer-display').textContent = `${m}:${s}`;
+      const elapsed = 120 - remaining;
+      const qNames = ['Upper Right', 'Upper Left', 'Lower Left', 'Lower Right'];
+      const qIdx = Math.min(3, Math.floor(elapsed / 30));
+      document.getElementById('mobile-quadrant-label').textContent = `Quadrant ${qIdx + 1} of 4 · ${qNames[qIdx]}`;
+      for (let i = 0; i < 4; i++) {
+        const qElapsed = Math.max(0, Math.min(30, elapsed - i * 30));
+        document.getElementById(`mq${i + 1}`).style.width = `${(qElapsed / 30) * 100}%`;
+      }
+    }
+
+    function toggleMobileTimer() {
+      const txt = document.getElementById('mobile-timer-btn-text');
+      const icon = document.getElementById('mobile-timer-icon');
+      if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
+        txt.textContent = 'Resume';
+        icon.textContent = 'play_arrow';
+      } else {
+        txt.textContent = 'Pause';
+        icon.textContent = 'pause';
+        intervalId = setInterval(() => {
+          if (remaining > 0) { remaining--; renderTimer(); }
+          else { clearInterval(intervalId); intervalId = null; txt.textContent = 'Done!'; icon.textContent = 'check'; }
+        }, 1000);
+      }
+    }
+
+    function resetMobileTimer() {
+      clearInterval(intervalId);
+      intervalId = null;
+      remaining = 120;
+      document.getElementById('mobile-timer-btn-text').textContent = 'Start Timer';
+      document.getElementById('mobile-timer-icon').textContent = 'play_arrow';
+      renderTimer();
+    }
+
+    function handleMobileSignIn(e) {
+      e.preventDefault();
+      const name = document.getElementById('mobile-name-input').value.trim() || 'Maya Lin';
+      const rawAge = parseInt(document.getElementById('mobile-age-input').value, 10);
+      const age = Number.isNaN(rawAge) ? 6 : Math.min(8, Math.max(4, rawAge));
+      document.getElementById('mobile-age-input').value = String(age);
+      document.getElementById('active-child-subtitle').textContent = `${name} · ${age} yrs · Group 1 Normal`;
+    }
+    renderTimer();
+  </script>
+</body>
+</html>
