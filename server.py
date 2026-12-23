@@ -28,6 +28,7 @@ import ai_features
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.join(BASE_DIR, "static")
 UPLOADS_DIR = os.path.join(BASE_DIR, "uploads")
+STITCH_DIR = os.path.join(BASE_DIR, "stitch_screens")
 DB_PATH = os.path.join(BASE_DIR, "study_data.db")
 ADMIN_PIN = os.environ.get("ADMIN_PIN", "1234")
 CHAT_RATE_LIMIT = 20
@@ -469,6 +470,21 @@ class StudyHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(encoded)))
             self.end_headers()
             self.wfile.write(encoded)
+            return
+
+        if path.startswith("/stitch/"):
+            fname = os.path.basename(path.split("/stitch/", 1)[1]) or "MobileStart.html"
+            safe_st = os.path.normpath(os.path.join(STITCH_DIR, fname))
+            if not safe_st.startswith(STITCH_DIR) or not os.path.isfile(safe_st):
+                self.send_error(HTTPStatus.NOT_FOUND, "Not Found")
+                return
+            with open(safe_st, "rb") as fh:
+                content = fh.read()
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(content)))
+            self.end_headers()
+            self.wfile.write(content)
             return
 
         if path.startswith("/uploads/"):
