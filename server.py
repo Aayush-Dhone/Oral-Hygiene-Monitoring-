@@ -521,18 +521,18 @@ window.tailwind.config = {
 };
 </script>
 <style>
-  body { background-color: #F1E9F5 !important; color: #060608; }
-  .bg-light-background { background-color: #F1E9F5 !important; }
-  .bg-light-surface-container-lowest { background-color: #FFFFFF !important; }
-  .bg-light-surface-container-low { background-color: #F6EEFD !important; }
-  .bg-light-surface-container { background-color: #E9DDFF !important; }
-  .bg-light-surface-container-high { background-color: #E5E1EC !important; }
-  .bg-light-primary { background-color: #6850A2 !important; }
-  .bg-light-primary-container { background-color: #E9DDFF !important; }
-  .bg-light-secondary { background-color: #A13760 !important; }
-  .bg-light-secondary-container { background-color: #FFDADB !important; }
-  .bg-light-tertiary { background-color: #060608 !important; }
-  .bg-light-success-container { background-color: #C5FFC8 !important; }
+  body { background: linear-gradient(160deg, #F6EEFD 0%, #E9DDFF 50%, #F1E9F5 100%) !important; color: #060608; }
+  .bg-light-background { background: linear-gradient(160deg, #F6EEFD 0%, #E9DDFF 50%, #F1E9F5 100%) !important; }
+  .bg-light-surface-container-lowest { background: rgba(255, 255, 255, 0.78) !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 30px -6px rgba(104, 80, 162, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+  .bg-light-surface-container-low { background: rgba(246, 238, 253, 0.75) !important; backdrop-filter: blur(10px); }
+  .bg-light-surface-container { background: rgba(233, 221, 255, 0.8) !important; }
+  .bg-light-surface-container-high { background: #E5E1EC !important; }
+  .bg-light-primary { background: linear-gradient(135deg, #7C62BD 0%, #5B4394 100%) !important; box-shadow: 0 6px 18px rgba(104, 80, 162, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+  .bg-light-primary-container { background: #E9DDFF !important; }
+  .bg-light-secondary { background: linear-gradient(135deg, #B84572 0%, #8E2B51 100%) !important; }
+  .bg-light-secondary-container { background: #FFDADB !important; }
+  .bg-light-tertiary { background: linear-gradient(145deg, #23232D 0%, #060608 100%) !important; box-shadow: 0 14px 32px -6px rgba(6, 6, 8, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+  .bg-light-success-container { background: #C5FFC8 !important; }
   .text-light-on-primary { color: #FFFFFF !important; }
   .text-light-on-primary-container { color: #23005C !important; }
   .text-light-on-secondary { color: #FFFFFF !important; }
@@ -542,7 +542,7 @@ window.tailwind.config = {
   .text-light-on-surface-variant { color: #54525B !important; }
   .text-light-primary { color: #6850A2 !important; }
   .text-light-secondary { color: #A13760 !important; }
-  .border-light-outline-variant { border-color: #E5E1EC !important; }
+  .border-light-outline-variant { border-color: rgba(255, 255, 255, 0.65) !important; }
 </style>
 """
             if "<head>" in html_text:
