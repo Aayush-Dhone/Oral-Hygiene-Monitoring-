@@ -478,8 +478,32 @@ class StudyHandler(BaseHTTPRequestHandler):
             if not safe_st.startswith(STITCH_DIR) or not os.path.isfile(safe_st):
                 self.send_error(HTTPStatus.NOT_FOUND, "Not Found")
                 return
-            with open(safe_st, "rb") as fh:
-                content = fh.read()
+            with open(safe_st, "r", encoding="utf-8", errors="replace") as fh:
+                html_text = fh.read()
+            nav_script = """
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const go = (page) => { window.location.href = "/stitch/" + page; };
+  document.querySelectorAll("a, button").forEach((el) => {
+    const t = (el.textContent || "").toLowerCase();
+    if (el.getAttribute("href") === "#") el.removeAttribute("href");
+    el.addEventListener("click", (e) => {
+      if (t.includes("start brushing") || t.includes("sign up") || t.includes("new child") || t.includes("register")) { e.preventDefault(); go("MobileSignUp.html"); }
+      else if (t.includes("doctor") || t.includes("admin")) { e.preventDefault(); go("MobileDoctorDashboard.html"); }
+      else if (t.includes("quest") || t.includes("reminder")) { e.preventDefault(); go("MobileQuest.html"); }
+      else if (t.includes("check-in") || t.includes("checkin") || t.includes("scan") || t.includes("upload")) { e.preventDefault(); go("MobileCheckIn.html"); }
+      else if (t.includes("complete") || t.includes("create") || t.includes("home") || t.includes("timer")) { e.preventDefault(); go("MobileHome.html"); }
+      else if (t.includes("switch role") || t.includes("back")) { e.preventDefault(); go("MobileStart.html"); }
+    });
+  });
+});
+</script>
+"""
+            if "</body>" in html_text:
+                html_text = html_text.replace("</body>", nav_script + "</body>", 1)
+            else:
+                html_text += nav_script
+            content = html_text.encode("utf-8")
             self.send_response(HTTPStatus.OK)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(content)))
