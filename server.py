@@ -522,6 +522,27 @@ window.tailwind.config = {
 </script>
 <style>
   body { background-color: #F1E9F5 !important; color: #060608; }
+  .bg-light-background { background-color: #F1E9F5 !important; }
+  .bg-light-surface-container-lowest { background-color: #FFFFFF !important; }
+  .bg-light-surface-container-low { background-color: #F6EEFD !important; }
+  .bg-light-surface-container { background-color: #E9DDFF !important; }
+  .bg-light-surface-container-high { background-color: #E5E1EC !important; }
+  .bg-light-primary { background-color: #6850A2 !important; }
+  .bg-light-primary-container { background-color: #E9DDFF !important; }
+  .bg-light-secondary { background-color: #A13760 !important; }
+  .bg-light-secondary-container { background-color: #FFDADB !important; }
+  .bg-light-tertiary { background-color: #060608 !important; }
+  .bg-light-success-container { background-color: #C5FFC8 !important; }
+  .text-light-on-primary { color: #FFFFFF !important; }
+  .text-light-on-primary-container { color: #23005C !important; }
+  .text-light-on-secondary { color: #FFFFFF !important; }
+  .text-light-on-secondary-container { color: #380B12 !important; }
+  .text-light-on-tertiary { color: #FFFFFF !important; }
+  .text-light-on-surface { color: #060608 !important; }
+  .text-light-on-surface-variant { color: #54525B !important; }
+  .text-light-primary { color: #6850A2 !important; }
+  .text-light-secondary { color: #A13760 !important; }
+  .border-light-outline-variant { border-color: #E5E1EC !important; }
 </style>
 """
             if "<head>" in html_text:
