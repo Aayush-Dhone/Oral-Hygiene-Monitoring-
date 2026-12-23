@@ -480,6 +480,52 @@ class StudyHandler(BaseHTTPRequestHandler):
                 return
             with open(safe_st, "r", encoding="utf-8", errors="replace") as fh:
                 html_text = fh.read()
+            theme_head = """
+<script>
+window.tailwind = window.tailwind || {};
+window.tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        "light-background": "#F1E9F5",
+        "light-on-background": "#060608",
+        "light-surface": "#F1E9F5",
+        "light-surface-container-lowest": "#FFFFFF",
+        "light-surface-container-low": "#F6EEFD",
+        "light-surface-container": "#E9DDFF",
+        "light-surface-container-high": "#E5E1EC",
+        "light-on-surface": "#060608",
+        "light-on-surface-variant": "#54525B",
+        "light-primary": "#6850A2",
+        "light-on-primary": "#FFFFFF",
+        "light-primary-container": "#E9DDFF",
+        "light-on-primary-container": "#23005C",
+        "light-secondary": "#A13760",
+        "light-on-secondary": "#FFFFFF",
+        "light-secondary-container": "#FFDADB",
+        "light-on-secondary-container": "#380B12",
+        "light-tertiary": "#060608",
+        "light-on-tertiary": "#FFFFFF",
+        "light-outline": "#7A7582",
+        "light-outline-variant": "#E5E1EC",
+        "light-success": "#006E2D",
+        "light-success-container": "#C5FFC8",
+        "light-error": "#BA1A1A"
+      },
+      fontFamily: {
+        sans: ["Instrument Sans", "system-ui", "sans-serif"],
+        display: ["Alatsi", "Instrument Sans", "sans-serif"]
+      }
+    }
+  }
+};
+</script>
+<style>
+  body { background-color: #F1E9F5 !important; color: #060608; }
+</style>
+"""
+            if "<head>" in html_text:
+                html_text = html_text.replace("<head>", "<head>" + theme_head, 1)
             nav_script = """
 <script>
 document.addEventListener("DOMContentLoaded", () => {
