@@ -25,14 +25,14 @@ document.addEventListener("DOMContentLoaded", () => {
           window.OH.showToast("Child not enrolled yet — opening Sign Up...", false);
           localStorage.setItem("oh_parent_name", name);
           localStorage.setItem("oh_parent_age", age);
-          setTimeout(() => { window.location.href = "/MobileSignUp.html"; }, 900);
+          setTimeout(() => { window.location.href = "/signup.html"; }, 900);
         }
       });
     } else if (t.includes("sign up") || t.includes("create child") || t.includes("new here")) {
       el.dataset.ohWired = "1";
       el.addEventListener("click", (e) => {
         e.preventDefault();
-        window.location.href = "/MobileSignUp.html";
+        window.location.href = "/signup.html";
       });
     } else if (t.includes("doctor") || t.includes("admin")) {
       el.dataset.ohWired = "1";
