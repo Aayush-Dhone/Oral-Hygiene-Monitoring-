@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
     showMsg._t = setTimeout(() => { el.style.display = "none"; }, 3500);
   };
 
-  const nameInp = document.querySelector('input[type="text"]');
+  const nameInp = document.querySelector('input:not([type="number"]):not([type="checkbox"]):not([type="radio"])');
   const ageInp = document.querySelector('input[type="number"]');
   const grpSel = document.querySelector("select");
 
@@ -24,8 +24,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (t.includes("create") || t.includes("complete") || t.includes("start")) {
       el.addEventListener("click", async (e) => {
         e.preventDefault();
-        const patient_name = (nameInp?.value || "").trim();
-        const age_years = Number(ageInp?.value || 0);
+        const patient_name = (nameInp ? (nameInp.value || nameInp.placeholder) : "Maya Lin").trim();
+        const age_years = ageInp ? Number(ageInp.value || selectedAge) : selectedAge;
         const rawGrp = grpSel?.value || "";
         const study_group = rawGrp.includes("2") ? "Group 2" : "Group 1";
         if (!patient_name || age_years < 4 || age_years > 8) {
@@ -53,7 +53,8 @@ document.addEventListener("DOMContentLoaded", () => {
           localStorage.setItem("oh_parent_pid", data.participant_id);
           localStorage.setItem("oh_parent_name", patient_name);
           localStorage.setItem("oh_parent_age", String(age_years));
-          showMsg(`Enrolled ${patient_name} (${data.participant_id})!`);
+          showMsg(`Enrolled ${patient_name}! Opening Home...`);
+          setTimeout(() => { window.location.href = "/MobileHome.html"; }, 700);
         } catch (err) {
           showMsg(err.message, true);
         }

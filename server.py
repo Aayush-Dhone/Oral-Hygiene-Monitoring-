@@ -488,7 +488,7 @@ class StudyHandler(BaseHTTPRequestHandler):
             return
 
         # Serve static files
-        rel_path = "MobileHome.html" if path == "/" else ("MobileDoctorDashboard.html" if path == "/admin" else path.lstrip("/"))
+        rel_path = "MobileSignUpDentoraTheme.html" if path in ("/", "/signup") else ("MobileDoctorDashboard.html" if path == "/admin" else path.lstrip("/"))
         safe_path = os.path.normpath(os.path.join(STATIC_DIR, rel_path))
         if not safe_path.startswith(STATIC_DIR) or not os.path.isfile(safe_path):
             self.send_error(HTTPStatus.NOT_FOUND, "Not Found")
