@@ -1,5 +1,5 @@
-const CACHE_NAME = "oh-monitor-v7";
-const SHELL_ASSETS = ["/", "/styles.css", "/parent.js", "/photo_check.js", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
+const CACHE_NAME = "oh-monitor-v8";
+const SHELL_ASSETS = ["/", "/MobileStart.html", "/MobileSignUp.html", "/MobileHome.html", "/MobileQuest.html", "/MobileCheckIn.html", "/MobileDoctorDashboard.html", "/stitch-theme.css", "/common.js", "/photo_check.js", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS)));

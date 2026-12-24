@@ -28,7 +28,6 @@ import ai_features
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.join(BASE_DIR, "static")
 UPLOADS_DIR = os.path.join(BASE_DIR, "uploads")
-STITCH_DIR = os.path.join(BASE_DIR, "stitch_screens")
 DB_PATH = os.path.join(BASE_DIR, "study_data.db")
 ADMIN_PIN = os.environ.get("ADMIN_PIN", "1234")
 CHAT_RATE_LIMIT = 20
@@ -472,112 +471,6 @@ class StudyHandler(BaseHTTPRequestHandler):
             self.wfile.write(encoded)
             return
 
-        if path.startswith("/stitch/"):
-            fname = os.path.basename(path.split("/stitch/", 1)[1]) or "MobileStart.html"
-            safe_st = os.path.normpath(os.path.join(STITCH_DIR, fname))
-            if not safe_st.startswith(STITCH_DIR) or not os.path.isfile(safe_st):
-                self.send_error(HTTPStatus.NOT_FOUND, "Not Found")
-                return
-            with open(safe_st, "r", encoding="utf-8", errors="replace") as fh:
-                html_text = fh.read()
-            theme_head = """
-<script>
-window.tailwind = window.tailwind || {};
-window.tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        "light-background": "#F1E9F5",
-        "light-on-background": "#060608",
-        "light-surface": "#F1E9F5",
-        "light-surface-container-lowest": "#FFFFFF",
-        "light-surface-container-low": "#F6EEFD",
-        "light-surface-container": "#E9DDFF",
-        "light-surface-container-high": "#E5E1EC",
-        "light-on-surface": "#060608",
-        "light-on-surface-variant": "#54525B",
-        "light-primary": "#6850A2",
-        "light-on-primary": "#FFFFFF",
-        "light-primary-container": "#E9DDFF",
-        "light-on-primary-container": "#23005C",
-        "light-secondary": "#A13760",
-        "light-on-secondary": "#FFFFFF",
-        "light-secondary-container": "#FFDADB",
-        "light-on-secondary-container": "#380B12",
-        "light-tertiary": "#060608",
-        "light-on-tertiary": "#FFFFFF",
-        "light-outline": "#7A7582",
-        "light-outline-variant": "#E5E1EC",
-        "light-success": "#006E2D",
-        "light-success-container": "#C5FFC8",
-        "light-error": "#BA1A1A"
-      },
-      fontFamily: {
-        sans: ["Instrument Sans", "system-ui", "sans-serif"],
-        display: ["Alatsi", "Instrument Sans", "sans-serif"]
-      }
-    }
-  }
-};
-</script>
-<style>
-  body { background-color: #F1E9F5 !important; color: #060608 !important; }
-  .bg-light-background { background-color: #F1E9F5 !important; }
-  .bg-light-surface-container-lowest { background-color: #FFFFFF !important; }
-  .bg-light-surface-container-low { background-color: #F6EEFD !important; }
-  .bg-light-surface-container { background-color: #E9DDFF !important; }
-  .bg-light-surface-container-high { background-color: #E5E1EC !important; }
-  .bg-light-primary { background-color: #6850A2 !important; }
-  .bg-light-primary-container { background-color: #E9DDFF !important; }
-  .bg-light-secondary { background-color: #A13760 !important; }
-  .bg-light-secondary-container { background-color: #FFDADB !important; }
-  .bg-light-tertiary { background-color: #060608 !important; }
-  .bg-light-success-container { background-color: #C5FFC8 !important; }
-  .text-light-on-primary { color: #FFFFFF !important; }
-  .text-light-on-primary-container { color: #23005C !important; }
-  .text-light-on-secondary { color: #FFFFFF !important; }
-  .text-light-on-secondary-container { color: #380B12 !important; }
-  .text-light-on-tertiary { color: #FFFFFF !important; }
-  .text-light-on-surface, .text-light-on-background { color: #060608 !important; }
-  .text-light-on-surface-variant { color: #54525B !important; }
-  .text-light-primary { color: #6850A2 !important; }
-  .text-light-secondary { color: #A13760 !important; }
-  .border-light-outline-variant { border-color: #E5E1EC !important; }
-</style>
-"""
-            if "<head>" in html_text:
-                html_text = html_text.replace("<head>", "<head>" + theme_head, 1)
-            nav_script = """
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const go = (page) => { window.location.href = "/stitch/" + page; };
-  document.querySelectorAll("a, button").forEach((el) => {
-    const t = (el.textContent || "").toLowerCase();
-    if (el.getAttribute("href") === "#") el.removeAttribute("href");
-    el.addEventListener("click", (e) => {
-      if (t.includes("start brushing") || t.includes("sign up") || t.includes("new child") || t.includes("register")) { e.preventDefault(); go("MobileSignUp.html"); }
-      else if (t.includes("doctor") || t.includes("admin")) { e.preventDefault(); go("MobileDoctorDashboard.html"); }
-      else if (t.includes("quest") || t.includes("reminder")) { e.preventDefault(); go("MobileQuest.html"); }
-      else if (t.includes("check-in") || t.includes("checkin") || t.includes("scan") || t.includes("upload")) { e.preventDefault(); go("MobileCheckIn.html"); }
-      else if (t.includes("complete") || t.includes("create") || t.includes("home") || t.includes("timer")) { e.preventDefault(); go("MobileHome.html"); }
-      else if (t.includes("switch role") || t.includes("back")) { e.preventDefault(); go("MobileStart.html"); }
-    });
-  });
-});
-</script>
-"""
-            if "</body>" in html_text:
-                html_text = html_text.replace("</body>", nav_script + "</body>", 1)
-            else:
-                html_text += nav_script
-            content = html_text.encode("utf-8")
-            self.send_response(HTTPStatus.OK)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.send_header("Content-Length", str(len(content)))
-            self.end_headers()
-            self.wfile.write(content)
-            return
-
         if path.startswith("/uploads/"):
             fname = os.path.basename(path.split("/uploads/", 1)[1])
             safe_up = os.path.normpath(os.path.join(UPLOADS_DIR, fname))
@@ -594,14 +487,8 @@ document.addEventListener("DOMContentLoaded", () => {
             self.wfile.write(content)
             return
 
-        if path == "/":
-            self.send_response(HTTPStatus.FOUND)
-            self.send_header("Location", "/stitch/MobileStart.html")
-            self.end_headers()
-            return
-
         # Serve static files
-        rel_path = "index.html" if path == "/parent" else ("admin.html" if path == "/admin" else path.lstrip("/"))
+        rel_path = "MobileStart.html" if path == "/" else ("MobileDoctorDashboard.html" if path == "/admin" else path.lstrip("/"))
         safe_path = os.path.normpath(os.path.join(STATIC_DIR, rel_path))
         if not safe_path.startswith(STATIC_DIR) or not os.path.isfile(safe_path):
             self.send_error(HTTPStatus.NOT_FOUND, "Not Found")
