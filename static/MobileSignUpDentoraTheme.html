@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smarter Dental AI — Patient Sign Up (Dentora Theme)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'dentora-bg': '#F4F7FA',
+            'dentora-surface': '#FFFFFF',
+            'dentora-surface-alt': '#F8FAFC',
+            'dentora-ink': '#0F172A',
+            'dentora-muted': '#475569',
+            'dentora-primary': '#0369A1',
+            'dentora-primary-hover': '#0284C7',
+            'dentora-primary-soft': '#E0F2FE',
+            'dentora-teal': '#0D9488',
+            'dentora-border': '#E2E8F0'
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            headline: ['"Plus Jakarta Sans"', 'sans-serif'],
+            title: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif'],
+            label: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dentora-bg text-dentora-ink font-body min-h-screen antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto px-5 py-6 flex flex-col justify-between gap-5">
+
+    <!-- Dentora Clinical Editorial Header -->
+    <header class="flex items-center justify-between gap-2 pb-3 border-b border-dentora-border">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-dentora-primary text-white flex items-center justify-center shrink-0 shadow-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dentistry</span>
+        </div>
+        <span class="font-headline text-[16px] font-bold tracking-tight text-dentora-ink">Smarter Dental AI</span>
+      </div>
+      <a href="../mobile-start/MobileStart.html" class="font-label text-[13px] font-medium text-dentora-primary hover:text-dentora-primary-hover transition-colors">Sign In</a>
+    </header>
+
+    <!-- Main Dentora Editorial Form -->
+    <main class="flex flex-col gap-5 flex-1 justify-center">
+
+      <section aria-label="Sign up title" class="flex flex-col gap-1.5">
+        <div class="inline-flex items-center gap-2 self-start px-2.5 py-1 rounded-full bg-dentora-primary-soft/70 border border-dentora-primary/15">
+          <span class="w-2 h-2 rounded-full bg-dentora-teal" aria-hidden="true"></span>
+          <span class="font-mono text-[11px] font-medium text-dentora-primary uppercase tracking-wider">Ages 4–8 · Study Profile</span>
+        </div>
+        <h1 class="font-display text-[30px] leading-tight font-bold tracking-tight text-dentora-ink text-balance">Patient Sign Up</h1>
+      </section>
+
+      <section aria-label="Patient sign up fields" class="bg-dentora-surface border border-dentora-border rounded-2xl p-5 shadow-[0_6px_24px_-6px_rgba(15,23,42,0.06)] flex flex-col gap-4">
+        <form class="flex flex-col gap-4">
+
+          <!-- Patient Name -->
+          <div class="flex flex-col gap-1 pb-3 border-b border-dentora-border">
+            <label for="dt-name" class="font-label text-[11px] font-semibold text-dentora-muted uppercase tracking-wider">Patient Name</label>
+            <input id="dt-name" type="text" value="Maya Lin" placeholder="e.g., Maya Lin" class="w-full px-0 py-1 bg-transparent border-0 font-title text-[18px] font-semibold text-dentora-ink focus:ring-0 focus-visible:ring-2 focus-visible:ring-dentora-primary rounded-md outline-none">
+          </div>
+
+          <!-- Age 4-8 Pills -->
+          <div class="flex flex-col gap-2 pb-3 border-b border-dentora-border">
+            <span class="font-label text-[11px] font-semibold text-dentora-muted uppercase tracking-wider">Age (Years)</span>
+            <div class="grid grid-cols-5 gap-2" role="group" aria-label="Select child age">
+              <button type="button" data-age="4" onclick="selectDtAge(this)" class="py-2 rounded-xl border border-dentora-border bg-dentora-surface-alt font-mono text-[14px] font-medium text-dentora-ink tabular-nums hover:border-dentora-primary transition-colors">4</button>
+              <button type="button" data-age="5" onclick="selectDtAge(this)" class="py-2 rounded-xl border border-dentora-border bg-dentora-surface-alt font-mono text-[14px] font-medium text-dentora-ink tabular-nums hover:border-dentora-primary transition-colors">5</button>
+              <button type="button" data-age="6" onclick="selectDtAge(this)" class="py-2 rounded-xl bg-dentora-primary border border-dentora-primary font-mono text-[14px] font-semibold text-white tabular-nums shadow-sm transition-colors">6</button>
+              <button type="button" data-age="7" onclick="selectDtAge(this)" class="py-2 rounded-xl border border-dentora-border bg-dentora-surface-alt font-mono text-[14px] font-medium text-dentora-ink tabular-nums hover:border-dentora-primary transition-colors">7</button>
+              <button type="button" data-age="8" onclick="selectDtAge(this)" class="py-2 rounded-xl border border-dentora-border bg-dentora-surface-alt font-mono text-[14px] font-medium text-dentora-ink tabular-nums hover:border-dentora-primary transition-colors">8</button>
+            </div>
+          </div>
+
+          <!-- Study Group -->
+          <div class="flex flex-col gap-1.5">
+            <label for="dt-group" class="font-label text-[11px] font-semibold text-dentora-muted uppercase tracking-wider">Study Group</label>
+            <select id="dt-group" class="w-full px-3.5 py-2.5 rounded-xl bg-dentora-surface-alt border border-dentora-border font-body text-[14px] font-medium text-dentora-ink focus:border-dentora-primary focus-visible:ring-2 focus-visible:ring-dentora-primary outline-none">
+              <option value="Group 1 Normal">Group 1 · Normal Control</option>
+              <option value="Group 2 Thalassemia">Group 2 · Thalassemia</option>
+              <option value="Group 2 Sickle Cell">Group 2 · Sickle Cell</option>
+            </select>
+          </div>
+
+          <a href="../mobile-home/MobileHome.html" onclick="saveDtSignUp()" class="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-dentora-primary text-white font-label text-[15px] font-semibold hover:bg-dentora-primary-hover shadow-sm transition-colors">
+            <span>Create Profile &amp; Start</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+
+        </form>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="flex items-center justify-center gap-1.5">
+      <span class="material-symbols-outlined text-dentora-teal text-[16px]" aria-hidden="true">verified_user</span>
+      <span class="font-label text-[12px] font-medium text-dentora-muted">Educational Support Only · Not Diagnostic</span>
+    </footer>
+
+  </div>
+
+  <script>
+    var dtAge = 6;
+    function selectDtAge(btn) {
+      dtAge = parseInt(btn.getAttribute('data-age'), 10) || 6;
+      btn.parentElement.querySelectorAll('button').forEach(function (b) {
+        b.classList.remove('bg-dentora-primary', 'border-dentora-primary', 'font-semibold', 'text-white', 'shadow-sm');
+        b.classList.add('border-dentora-border', 'bg-dentora-surface-alt', 'font-medium', 'text-dentora-ink');
+      });
+      btn.classList.remove('border-dentora-border', 'bg-dentora-surface-alt', 'font-medium', 'text-dentora-ink');
+      btn.classList.add('bg-dentora-primary', 'border-dentora-primary', 'font-semibold', 'text-white', 'shadow-sm');
+    }
+    function saveDtSignUp() {
+      var name = (document.getElementById('dt-name').value || '').trim() || 'Maya Lin';
+      var group = document.getElementById('dt-group').value || 'Group 1 Normal';
+      try {
+        sessionStorage.setItem('pediadent_patient', JSON.stringify({ name: name, age: dtAge, group: group }));
+      } catch (err) {}
+    }
+  </script>
+<script src="/signup_dentora.js"></script>
+</body>
+</html>

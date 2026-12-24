@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smarter Dental AI — Patient Sign Up (Minimal White)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../design-systems/smarter-dental-ai/tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-lowest text-light-on-surface font-body min-h-screen antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto px-page-margin py-6 flex flex-col justify-between gap-gutter-lg">
+
+    <!-- Minimal Header -->
+    <header class="flex items-center justify-between gap-2">
+      <a href="../mobile-start/MobileStart.html" aria-label="Back to start" class="w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center hover:bg-primary-90 transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Smarter Dental AI</span>
+      <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">4–8 yrs</span>
+    </header>
+
+    <!-- Main Airy Content -->
+    <main class="flex flex-col gap-gutter-lg flex-1 justify-center">
+
+      <!-- Clean Typographic Intro (No Dark Hero Card) -->
+      <section aria-label="Sign up overview" class="flex flex-col gap-1.5">
+        <span class="font-label text-label-sm text-light-primary uppercase tracking-wider" data-design-text-token="label-sm">Child Enrollment</span>
+        <h1 class="font-display text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">Join the Oral Care Study</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Enter Patient Name and age—no personal contact details needed.</p>
+      </section>
+
+      <!-- Minimal Form -->
+      <section aria-label="Patient sign up form" class="flex flex-col gap-gutter-md">
+        <form class="flex flex-col gap-gutter-md">
+
+          <div class="flex flex-col gap-1.5">
+            <label for="mw-name" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Patient Name</label>
+            <input id="mw-name" type="text" value="Maya Lin" placeholder="e.g., Maya Lin" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Child's Age</span>
+            <div class="grid grid-cols-5 gap-1.5" role="group" aria-label="Select child age">
+              <button type="button" data-age="4" onclick="selectMwAge(this)" class="py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums hover:border-light-primary transition-colors duration-state-change">4</button>
+              <button type="button" data-age="5" onclick="selectMwAge(this)" class="py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums hover:border-light-primary transition-colors duration-state-change">5</button>
+              <button type="button" data-age="6" onclick="selectMwAge(this)" class="py-2 rounded-md bg-obsidian border border-obsidian font-mono text-mono-md text-light-on-tertiary tabular-nums transition-colors duration-state-change">6</button>
+              <button type="button" data-age="7" onclick="selectMwAge(this)" class="py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums hover:border-light-primary transition-colors duration-state-change">7</button>
+              <button type="button" data-age="8" onclick="selectMwAge(this)" class="py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums hover:border-light-primary transition-colors duration-state-change">8</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Study Group</span>
+            <div class="grid grid-cols-2 gap-2" role="group" aria-label="Select study group">
+              <button type="button" data-group="Group 1 Normal" onclick="selectMwGroup(this)" class="p-3 rounded-md bg-primary-95 border border-light-primary text-left flex flex-col gap-0.5 transition-colors duration-state-change">
+                <span class="font-label text-label-md text-light-on-primary-container" data-design-text-token="label-md">Group 1</span>
+                <span class="font-body text-label-sm text-light-primary" data-design-text-token="label-sm">Normal Control</span>
+              </button>
+              <button type="button" data-group="Group 2 Hemolytic Anemia" onclick="selectMwGroup(this)" class="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant text-left flex flex-col gap-0.5 hover:border-light-primary transition-colors duration-state-change">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Group 2</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Anemia (Thal/SCD)</span>
+              </button>
+            </div>
+          </div>
+
+          <label for="mw-consent" class="flex items-center gap-2.5 pt-1 cursor-pointer">
+            <input id="mw-consent" type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+            <span class="font-body text-label-sm text-light-on-surface-variant text-pretty" data-design-text-token="label-sm">Caregiver agrees to educational-only tracking.</span>
+          </label>
+
+          <a href="../mobile-home/MobileHome.html" onclick="saveMwSignUp()" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-obsidian text-light-on-tertiary font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Create Profile &amp; Start</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="flex items-center justify-between gap-2 pt-2 border-t border-light-outline-variant/60">
+      <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Educational Support Only</span>
+      <a href="../mobile-start/MobileStart.html" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Sign in instead</a>
+    </footer>
+
+  </div>
+
+  <script>
+    var mwAge = 6;
+    var mwGroup = 'Group 1 Normal';
+    function selectMwAge(btn) {
+      mwAge = parseInt(btn.getAttribute('data-age'), 10) || 6;
+      btn.parentElement.querySelectorAll('button').forEach(function (b) {
+        b.classList.remove('bg-obsidian', 'border-obsidian', 'text-light-on-tertiary');
+        b.classList.add('bg-light-surface-container-low', 'border-light-outline-variant', 'text-light-on-surface');
+      });
+      btn.classList.remove('bg-light-surface-container-low', 'border-light-outline-variant', 'text-light-on-surface');
+      btn.classList.add('bg-obsidian', 'border-obsidian', 'text-light-on-tertiary');
+    }
+    function selectMwGroup(btn) {
+      mwGroup = btn.getAttribute('data-group') || 'Group 1 Normal';
+      btn.parentElement.querySelectorAll('button').forEach(function (b) {
+        b.classList.remove('bg-primary-95', 'border-light-primary');
+        b.classList.add('bg-light-surface-container-low', 'border-light-outline-variant');
+      });
+      btn.classList.remove('bg-light-surface-container-low', 'border-light-outline-variant');
+      btn.classList.add('bg-primary-95', 'border-light-primary');
+    }
+    function saveMwSignUp() {
+      var name = (document.getElementById('mw-name').value || '').trim() || 'Maya Lin';
+      try {
+        sessionStorage.setItem('pediadent_patient', JSON.stringify({ name: name, age: mwAge, group: mwGroup }));
+      } catch (err) {}
+    }
+  </script>
+</body>
+</html>

@@ -17,85 +17,97 @@
     }
     [hidden] { display: none !important; }
   </style>
-
-<meta name="theme-color" content="#6850A2" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<link rel="manifest" href="/manifest.webmanifest" />
-<link rel="icon" href="/icon-192.png" type="image/png" />
-<link rel="stylesheet" href="/stitch-theme.css" />
 </head>
 <body class="bg-light-surface text-light-on-surface font-body min-h-screen antialiased">
   <div class="min-h-screen max-w-[390px] mx-auto px-page-margin py-5 flex flex-col justify-between gap-gutter-md">
 
-    <!-- Top Header with Back to Start -->
+    <!-- Top Header -->
     <header class="flex items-center justify-between gap-2">
-      <a href="../mobile-start/MobileStart.html" aria-label="Back to start" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-primary transition-colors duration-state-change">
-        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
-        <span data-design-text-token="label-sm">Back</span>
+      <a href="../mobile-start/MobileStart.html" aria-label="Back to start" class="w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center hover:border-light-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
       </a>
       <div class="flex items-center gap-2">
         <div class="w-8 h-8 rounded-full bg-obsidian text-light-on-tertiary flex items-center justify-center shrink-0">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dentistry</span>
         </div>
-        <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Smarter Dental AI</span>
+        <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Smarter Dental AI</span>
       </div>
       <span class="px-2.5 py-1 rounded-full bg-rose-pastel text-obsidian font-label text-label-sm shrink-0" data-design-text-token="label-sm">Ages 4–8</span>
     </header>
 
-    <!-- Main Sign-Up Flow -->
+    <!-- Main Sign-Up Content -->
     <main class="flex flex-col gap-gutter-md flex-1 justify-center">
 
-      <!-- Obsidian Intro Card -->
-      <section aria-label="Sign up overview" class="bg-obsidian text-light-on-tertiary rounded-xl p-gutter-lg flex flex-col gap-2 shadow-[0_12px_28px_-6px_rgba(6,6,8,0.22)]">
+      <!-- Obsidian Hero Header + Live Preview Pill -->
+      <section aria-label="Sign up overview" class="bg-obsidian text-light-on-tertiary rounded-xl p-gutter-lg flex flex-col gap-2.5 shadow-[0_12px_28px_-6px_rgba(6,6,8,0.22)]">
         <div class="flex items-center justify-between gap-2">
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-lavender text-obsidian font-label text-label-sm">
-            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">person_add</span>
-            <span data-design-text-token="label-sm">New Study Profile</span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">spark</span>
+            <span data-design-text-token="label-sm">Child Enrollment</span>
           </span>
-          <span class="font-mono text-label-sm text-light-outline-variant" data-design-text-token="label-sm">No PII</span>
+          <span id="signup-preview-pill" class="font-mono text-label-sm text-rose-pastel tabular-nums" data-design-text-token="label-sm">Maya Lin · 6 yrs</span>
         </div>
-        <h1 class="font-display text-display-lg-mobile text-light-on-tertiary text-balance" data-design-text-token="display-lg-mobile">Create Child Profile</h1>
-        <p class="font-body text-body-md text-light-outline-variant text-pretty" data-design-text-token="body-md">Enter Patient Name and age to start guided brushing and daily quests.</p>
+        <h1 class="font-display text-display-lg-mobile text-light-on-tertiary text-balance" data-design-text-token="display-lg-mobile">Join the Oral Care Study</h1>
+        <p class="font-body text-body-md text-light-outline-variant text-pretty" data-design-text-token="body-md">Set up a profile with Patient Name and age—no personal contact details required.</p>
       </section>
 
-      <!-- Sign Up Form Card -->
+      <!-- Tactile Sign Up Card -->
       <section aria-label="Patient sign up form" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-3.5 shadow-[0_8px_24px_-4px_rgba(6,6,8,0.06)]">
-        <form class="flex flex-col gap-3">
-          <div class="flex flex-col gap-1">
+        <form class="flex flex-col gap-3.5">
+
+          <!-- Patient Name -->
+          <div class="flex flex-col gap-1.5">
             <label for="signup-patient-name" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Patient Name</label>
             <div class="relative flex items-center">
               <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">person</span>
-              <input id="signup-patient-name" type="text" placeholder="e.g., Maya Lin" class="w-full pl-9 pr-3 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
+              <input id="signup-patient-name" type="text" value="Maya Lin" placeholder="e.g., Maya Lin" oninput="updateSignUpPreview()" class="w-full pl-9 pr-3 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-2.5">
-            <div class="flex flex-col gap-1">
-              <label for="signup-age" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Age (4–8)</label>
-              <input id="signup-age" type="number" min="4" max="8" value="6" class="w-full px-2.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface text-center tabular-nums focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
+          <!-- Tappable Age (4-8 yrs) Pills -->
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Child's Age (Years)</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">4–8 yrs</span>
             </div>
-            <div class="col-span-2 flex flex-col gap-1">
-              <label for="signup-group" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Study Group</label>
-              <select id="signup-group" class="w-full px-3 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
-                <option value="Group 1 Normal">Group 1 · Normal</option>
-                <option value="Group 2 Thalassemia">Group 2 · Thalassemia</option>
-                <option value="Group 2 Sickle Cell">Group 2 · Sickle Cell</option>
-              </select>
+            <div class="grid grid-cols-5 gap-1.5" role="group" aria-label="Select child age">
+              <button type="button" data-age="4" onclick="selectAgePill(this)" class="py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums hover:border-light-primary transition-colors duration-state-change">4</button>
+              <button type="button" data-age="5" onclick="selectAgePill(this)" class="py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums hover:border-light-primary transition-colors duration-state-change">5</button>
+              <button type="button" data-age="6" onclick="selectAgePill(this)" class="py-2 rounded-md bg-obsidian border border-obsidian font-mono text-mono-md text-light-on-tertiary tabular-nums transition-colors duration-state-change">6</button>
+              <button type="button" data-age="7" onclick="selectAgePill(this)" class="py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums hover:border-light-primary transition-colors duration-state-change">7</button>
+              <button type="button" data-age="8" onclick="selectAgePill(this)" class="py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums hover:border-light-primary transition-colors duration-state-change">8</button>
             </div>
           </div>
 
+          <!-- Study Group Selector Cards -->
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Study Group</span>
+            <div class="grid grid-cols-2 gap-2" role="group" aria-label="Select study group">
+              <button type="button" data-group="Group 1 Normal" onclick="selectGroupCard(this)" class="p-2.5 rounded-md bg-primary-95 border border-light-primary text-left flex flex-col gap-0.5 transition-colors duration-state-change">
+                <span class="font-label text-label-md text-light-on-primary-container" data-design-text-token="label-md">Group 1</span>
+                <span class="font-body text-label-sm text-light-primary" data-design-text-token="label-sm">Normal Control</span>
+              </button>
+              <button type="button" data-group="Group 2 Hemolytic Anemia" onclick="selectGroupCard(this)" class="p-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-left flex flex-col gap-0.5 hover:border-light-primary transition-colors duration-state-change">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Group 2</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Anemia (Thal/SCD)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Consent Checkbox -->
           <label for="signup-consent" class="flex items-start gap-2.5 p-2.5 rounded-md bg-light-surface-container-low cursor-pointer">
             <input id="signup-consent" type="checkbox" checked class="mt-0.5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
-            <span class="font-body text-label-sm text-light-on-surface-variant text-pretty" data-design-text-token="label-sm">Parent/caregiver agrees to educational-only study tracking.</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant text-pretty" data-design-text-token="label-sm">Caregiver agrees to educational-only oral care tracking.</span>
           </label>
 
+          <!-- Primary Submit CTA -->
           <a href="../mobile-home/MobileHome.html" onclick="savePatientSignUp()" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-obsidian text-light-on-tertiary font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
             <span data-design-text-token="label-lg">Create Profile &amp; Start</span>
           </a>
         </form>
 
-        <div class="text-center pt-1">
+        <div class="text-center">
           <a href="../mobile-start/MobileStart.html" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Already enrolled? Sign in on Start</a>
         </div>
       </section>
@@ -111,16 +123,41 @@
   </div>
 
   <script>
+    var selectedAge = 6;
+    var selectedGroup = 'Group 1 Normal';
+
+    function updateSignUpPreview() {
+      var name = (document.getElementById('signup-patient-name').value || '').trim() || 'Maya Lin';
+      document.getElementById('signup-preview-pill').textContent = name + ' · ' + selectedAge + ' yrs';
+    }
+
+    function selectAgePill(btn) {
+      selectedAge = parseInt(btn.getAttribute('data-age'), 10) || 6;
+      btn.parentElement.querySelectorAll('button').forEach(function (b) {
+        b.classList.remove('bg-obsidian', 'border-obsidian', 'text-light-on-tertiary');
+        b.classList.add('bg-light-surface-container-low', 'border-light-outline-variant', 'text-light-on-surface');
+      });
+      btn.classList.remove('bg-light-surface-container-low', 'border-light-outline-variant', 'text-light-on-surface');
+      btn.classList.add('bg-obsidian', 'border-obsidian', 'text-light-on-tertiary');
+      updateSignUpPreview();
+    }
+
+    function selectGroupCard(btn) {
+      selectedGroup = btn.getAttribute('data-group') || 'Group 1 Normal';
+      btn.parentElement.querySelectorAll('button').forEach(function (b) {
+        b.classList.remove('bg-primary-95', 'border-light-primary');
+        b.classList.add('bg-light-surface-container-low', 'border-light-outline-variant');
+      });
+      btn.classList.remove('bg-light-surface-container-low', 'border-light-outline-variant');
+      btn.classList.add('bg-primary-95', 'border-light-primary');
+    }
+
     function savePatientSignUp() {
       var name = (document.getElementById('signup-patient-name').value || '').trim() || 'Maya Lin';
-      var age = Math.min(8, Math.max(4, parseInt(document.getElementById('signup-age').value, 10) || 6));
-      var group = document.getElementById('signup-group').value || 'Group 1 Normal';
       try {
-        sessionStorage.setItem('pediadent_patient', JSON.stringify({ name: name, age: age, group: group }));
+        sessionStorage.setItem('pediadent_patient', JSON.stringify({ name: name, age: selectedAge, group: selectedGroup }));
       } catch (err) {}
     }
   </script>
-<script src="/common.js"></script>
-<script src="/signup.js"></script>
 </body>
 </html>

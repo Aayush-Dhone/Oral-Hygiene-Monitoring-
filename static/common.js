@@ -12,12 +12,14 @@ window.OH = {
     if (!el) {
       el = document.createElement("div");
       el.id = "oh-toast";
+      el.style.cssText = "position:fixed;left:50%;bottom:84px;transform:translateX(-50%);padding:10px 18px;border-radius:9999px;font-size:13px;font-weight:600;color:#fff;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,0.2);";
       document.body.appendChild(el);
     }
     el.textContent = msg;
-    el.className = isErr ? "show err" : "show";
+    el.style.background = isErr ? "#BA1A1A" : "#0F766E";
+    el.style.display = "block";
     clearTimeout(window.OH._t);
-    window.OH._t = setTimeout(() => { el.className = ""; }, 3200);
+    window.OH._t = setTimeout(() => { el.style.display = "none"; }, 3500);
   },
   api: async (url, opts = {}) => {
     const res = await fetch(url, {
@@ -42,6 +44,8 @@ window.OH = {
         el.addEventListener("click", (e) => { e.preventDefault(); go("MobileCheckIn.html"); });
       } else if (t === "doctor" || t === "admin") {
         el.addEventListener("click", (e) => { e.preventDefault(); go("MobileDoctorDashboard.html"); });
+      } else if (t.includes("sign up") || t.includes("create child") || t.includes("new here")) {
+        el.addEventListener("click", (e) => { e.preventDefault(); go("MobileSignUpDentoraTheme.html"); });
       } else if (t.includes("switch role") || t === "back") {
         el.addEventListener("click", (e) => { e.preventDefault(); go("MobileStart.html"); });
       }
